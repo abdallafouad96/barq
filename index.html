@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=0912">
+<link rel="stylesheet" href="assets/css/style.css?v=1128">
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"></div>
@@ -44,6 +44,7 @@
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Barq"><img src="assets/img/logo.png" alt="" width="36" height="36"><span>Barq</span></a>
     <nav class="nav-links" aria-label="Main">
+      <a href="index.html#try" data-i="nav.try">Try it</a>
       <a href="index.html#why" data-i="nav.why">Why Barq</a>
       <a href="index.html#showcase" data-i="nav.showcase">Android</a>
       <a href="index.html#download" data-i="nav.download">Download</a>
@@ -84,7 +85,7 @@
           <div class="pc">
             <div class="pc-bar"><i></i><i></i><i></i><span>Barq for Windows</span></div>
             <div class="pc-screen" id="pcScreen">
-              <img src="assets/img/win-barq-dark-main.webp" alt="Barq for Windows for Windows" width="1366" height="793">
+              <img src="assets/img/win-compact-dark.webp" alt="Barq for Windows" width="1000" height="700">
               <img src="assets/img/win-classic-light-main.webp" alt="Barq for Windows, Classic look" width="1166" height="593" loading="lazy">
               <img src="assets/img/win-barq-light-main.webp" alt="Barq for Windows, light mode" width="1366" height="793" loading="lazy">
             </div>
@@ -105,6 +106,45 @@
   </section>
 
   <!-- why Barq -->
+  <!-- live demo of both apps -->
+  <section id="try">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow" data-i="try.eyebrow">Try it here</span>
+        <h2 data-i="try.h2">Barq, live on this page</h2>
+        <p class="sub" data-i="try.sub">A phone and a PC sharing the same downloads. Add a link, pause and resume, switch the view, open a torrent, and see the floating window over another app.</p>
+      </div>
+      <div class="try-frame rv"><iframe src="try.html?embed" title="Barq live demo" loading="lazy"></iframe></div>
+      <div class="try-mobile glasscard rv">
+        <b data-i="try.m.h">The live demo needs a wider screen</b>
+        <p data-i="try.m.p">Open it in full screen, or try it on a computer.</p>
+        <a class="btn btn-primary" href="try.html" data-i="try.m.btn">Open the live demo</a>
+      </div>
+      <p class="try-note" data-i="try.note">The demo runs in Arabic, like the app for most of our users. It is a page animation; the real apps look the same.</p>
+    </div>
+  </section>
+
+  <!-- the mix: what each part brings -->
+  <section id="mix">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="eyebrow" data-i="mix.eyebrow">One app instead of five</span>
+        <h2 data-i="mix.h2">IDM, uTorrent and Brave. In one free app.</h2>
+        <p class="sub" data-i="mix.sub">The best idea of each, on your phone and your PC, working together.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span class="from" data-i="mx1.f">Like IDM</span><h3 data-i="mx1.h">Many connections per file</h3><p data-i="mx1.p">Each file splits into parts that download together, and resume after a drop.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-clock"/></svg></span><span class="from" data-i="mx2.f">Like IDM</span><h3 data-i="mx2.h">Categories, queues, scheduler</h3><p data-i="mx2.p">Files sort themselves by type, and queues start at the time you choose.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-torrent"/></svg></span><span class="from" data-i="mx3.f">Like uTorrent</span><h3 data-i="mx3.h">Torrents in the same list</h3><p data-i="mx3.p">Magnet links and .torrent files: pick the files, see peers and speed, keep seeding.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="from" data-i="mx4.f">Like Brave</span><h3 data-i="mx4.h">A browser without ads</h3><p data-i="mx4.p">Ads, trackers, pop-ups and fake play buttons are blocked, Arabic sites included.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-video"/></svg></span><span class="from" data-i="mx5.f">Video</span><h3 data-i="mx5.h">Any video, any quality</h3><p data-i="mx5.p">YouTube, Facebook, TikTok, Instagram, X: every quality with its size in about a second.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-link"/></svg></span><span class="from" data-i="mx6.f">Phone + PC</span><h3 data-i="mx6.h">Your phone and PC as one</h3><p data-i="mx6.p">Send links and files both ways, follow and control the PC's downloads from anywhere.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-pip"/></svg></span><span class="from" data-i="mx7.f">Android</span><h3 data-i="mx7.h">Floating windows</h3><p data-i="mx7.p">Progress and controls over any app, shrinking to a bubble when you do not need them.</p></div>
+        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-sliders"/></svg></span><span class="from" data-i="mx8.f">Your style</span><h3 data-i="mx8.h">Glass, colours, three views</h3><p data-i="mx8.p">Compact, detailed or grid with previews, your accent colour, and Arabic or English.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section id="why">
     <div class="wrap">
       <div class="center rv">
@@ -235,7 +275,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=0912"></script>
+<script src="assets/js/main.js?v=1128"></script>
 <script>
 /* Android: the newest release on GitHub gives the version, the size and the checksum, so the page never goes stale. */
 fetch("https://api.github.com/repos/abdallafouad96/barq/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {

@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جرّب برق — عرض حي للتطبيق</title>
+<meta name="description" content="جرّب برق على الصفحة: هاتف وحاسوب بيشاركوا نفس التحميلات، مع الفئات وطرق العرض والتورنت والنافذة العائمة.">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* embedded in the home page (?embed): no page header */
+html.embed .site-head{display:none!important}
+html.embed .wrap{padding-top:18px!important;max-width:1440px}
+html.embed body{background:transparent}
+
+/* Layout: page column; control strip; live phone (with a floating-window mode) and live PC window share one list of downloads. */
+:root{
+  --pg:#EEF1F7; --pg-card:#FFFFFF; --pg-line:#DCE2EE; --pg-ink:#0F1728; --pg-ink2:#4B5772;
+  --f-ui:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif; --f-num:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pg:#060A14;--pg-card:#0D1422;--pg-line:#1E2940;--pg-ink:#E6ECF7;--pg-ink2:#9DA9C1;color-scheme:dark}}
+:root[data-theme="dark"]{--pg:#060A14;--pg-card:#0D1422;--pg-line:#1E2940;--pg-ink:#E6ECF7;--pg-ink2:#9DA9C1;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--pg);color:var(--pg-ink);font-family:var(--f-ui);font-size:15px;line-height:1.65}
+.wrap{max-width:1140px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:24px}
+h1{font-size:28px;line-height:1.3;margin:0;text-wrap:balance} h2{font-size:19px;margin:0;text-wrap:balance} p{margin:0}
+.lead{color:var(--pg-ink2);max-width:72ch}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums;unicode-bidi:isolate;direction:ltr;display:inline-block}
+.pcard{background:var(--pg-card);border:1px solid var(--pg-line);border-radius:16px;padding:18px 20px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.ideas>div{min-width:0}
+.ideas b{display:block;margin-bottom:2px}
+.ideas span{color:var(--pg-ink2);font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--pg)}
+.ctl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--pg-ink2)}
+.seg{display:inline-flex;background:var(--pg);border:1px solid var(--pg-line);border-radius:12px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--pg-ink2);padding:5px 12px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pg-card);color:var(--pg-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.dots{display:flex;gap:8px}
+.dots button{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.dots button[aria-pressed="true"]{border-color:var(--pg-ink);box-shadow:0 0 0 2px var(--pg-card) inset}
+button:focus-visible{outline:2px solid #4C86FF;outline-offset:2px}
+.stage{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:center}
+.cap{font-size:13px;color:var(--pg-ink2);text-align:center;max-width:360px;margin:8px auto 0}
+.scrollx{overflow-x:auto;max-width:100%;padding:4px 2px 10px}
+.answers{display:flex;flex-direction:column;gap:14px}
+.answers h3{margin:0 0 2px;font-size:16px}
+.answers p{color:var(--pg-ink2);font-size:14px;max-width:80ch}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.mix>div{border:1px solid var(--pg-line);border-radius:12px;padding:12px 14px;min-width:0}
+.mix b{display:block;font-size:14px}
+.mix ul{margin:4px 0 0;padding-inline-start:18px;color:var(--pg-ink2);font-size:13px}
+
+/* ---------- demo world ---------- */
+.demo{
+  --ac:#2F6BFF;
+  --base:#080D19; --ink:#EAF0FA; --ink2:#A9B4CB; --ink3:#6F7C96;
+  --g:18 26 44; --gl:180 200 240; --ga:.62; --ga2:.88; --bl:18px;
+  --ok:#34D399; --wait:#FBBF24; --bad:#F87171; --seed:#2DD4BF;
+  --shadow:0 10px 30px rgba(0,0,0,.4);
+  font-family:var(--f-ui); color:var(--ink);
+}
+.demo[data-t="light"]{--base:#EDF1F8;--ink:#0E1626;--ink2:#4A5670;--ink3:#7C879D;--g:255 255 255;--gl:20 40 90;--ok:#059669;--wait:#D97706;--bad:#DC2626;--seed:#0D9488;--shadow:0 10px 30px rgba(30,50,90,.16)}
+.demo[data-glass="low"]{--ga:.92;--ga2:.97;--bl:6px}
+.demo[data-glass="mid"]{--ga:.62;--ga2:.88;--bl:18px}
+.demo[data-glass="high"]{--ga:.4;--ga2:.78;--bl:28px}
+.demo.nomo *,.demo.nomo *::before,.demo.nomo *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.demo *,.demo *::before,.demo *::after{animation:none!important;transition:none!important}}
+
+.glass{background:rgb(var(--g) / var(--ga));-webkit-backdrop-filter:blur(var(--bl)) saturate(150%);backdrop-filter:blur(var(--bl)) saturate(150%);border:1px solid rgb(var(--gl) / .13)}
+.glass2{background:rgb(var(--g) / var(--ga2));-webkit-backdrop-filter:blur(calc(var(--bl) + 8px)) saturate(150%);backdrop-filter:blur(calc(var(--bl) + 8px)) saturate(150%);border:1px solid rgb(var(--gl) / .15)}
+.screen{position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(70% 34% at 85% 0%, color-mix(in srgb,var(--ac) 22%,transparent), transparent 75%), var(--base);}
+
+.chip{font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1.6}
+.chip::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.c-run{color:var(--ac)} .c-ok{color:var(--ok)} .c-pause{color:var(--wait)} .c-fail{color:var(--bad)} .c-seed{color:var(--seed)}
+.chip.c-run{background:color-mix(in srgb,var(--ac) 15%,transparent)} .chip.c-ok{background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.chip.c-pause{background:color-mix(in srgb,var(--wait) 14%,transparent)} .chip.c-fail{background:color-mix(in srgb,var(--bad) 14%,transparent)} .chip.c-seed{background:color-mix(in srgb,var(--seed) 14%,transparent)}
+.chip.c-run::before{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.bar{height:4px;border-radius:99px;background:rgb(var(--gl) / .13);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--ac);transition:width .45s ease;position:relative;overflow:hidden}
+.bar.run i::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(100%);animation:shine 1.5s linear infinite}
+@keyframes shine{to{transform:translateX(-100%)}}
+.bar.ok i{background:var(--ok)} .bar.seed i{background:var(--seed)} .bar.pause i,.bar.fail i{background:var(--ink3)}
+.btn{font:inherit;font-weight:600;font-size:13px;border-radius:12px;padding:8px 14px;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink);transition:transform .12s,filter .15s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--ac);color:#fff}
+.btn.s{background:rgb(var(--gl) / .1);border-color:rgb(var(--gl) / .15)}
+.btn.d{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.btn.g{background:transparent;color:var(--ac)}
+.btn:hover{filter:brightness(1.08)}
+
+/* file icons */
+.fi{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;position:relative;overflow:hidden}
+.fi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fi img{width:100%;height:100%;object-fit:cover;display:block}
+.fi .dur{position:absolute;bottom:2px;left:2px;font:500 8px var(--f-num);background:rgba(0,0,0,.6);color:#fff;padding:0 3px;border-radius:4px}
+.fi .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:11px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.fi .ext{position:absolute;bottom:3px;font:600 7px var(--f-num);letter-spacing:.04em}
+
+/* layers */
+.layer{position:absolute;inset:0;z-index:30;pointer-events:none}
+.layer.open{pointer-events:auto}
+.scrim{position:absolute;inset:0;background:rgba(3,8,20,.42);opacity:0;transition:opacity .25s}
+.layer.open .scrim{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;border-radius:24px 24px 0 0;padding:10px 16px 18px;display:flex;flex-direction:column;gap:11px;transform:translateY(105%);transition:transform .38s cubic-bezier(.22,1,.36,1);box-shadow:var(--shadow);max-height:90%;overflow:auto}
+.layer.open .sheet{transform:none}
+.handle{width:38px;height:4px;border-radius:9px;background:rgb(var(--gl) / .3);align-self:center}
+.dlg{position:absolute;left:50%;top:50%;width:min(420px,88%);transform:translate(-50%,-46%) scale(.95);opacity:0;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.layer.open .dlg{transform:translate(-50%,-50%) scale(1);opacity:1}
+.dlg h3,.sheet h3{margin:0;font-size:16px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:12px;margin:0}
+.kv dt{color:var(--ink3)} .kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.field{width:100%;font:inherit;font-size:13px;color:var(--ink);background:rgb(var(--gl) / .08);border:1px solid rgb(var(--gl) / .2);border-radius:12px;padding:10px 12px;resize:none;direction:ltr;text-align:left}
+.field:focus{outline:2px solid var(--ac);outline-offset:0}
+.tabs{display:flex;gap:2px;background:rgb(var(--gl) / .08);border-radius:11px;padding:3px}
+.tabs button{flex:1;font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink2);padding:5px 4px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:rgb(var(--g) / 1);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.tlist{display:flex;flex-direction:column;font-size:12px}
+.tlist>div{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid rgb(var(--gl) / .1)}
+.tlist>div:first-child{border-top:0}
+.tlist .grow{flex:1;min-width:0}
+.tlist small{color:var(--ink3)}
+.toasts{position:absolute;left:12px;right:12px;top:12px;z-index:40;display:flex;flex-direction:column;gap:8px;pointer-events:none;align-items:center}
+.toast{border-radius:14px;padding:9px 14px;font-size:12px;display:flex;gap:8px;align-items:center;box-shadow:var(--shadow);animation:tin .35s cubic-bezier(.22,1,.36,1)}
+.toast b{color:var(--ok)}
+.toast.out{animation:tout .25s forwards}
+@keyframes tin{from{transform:translateY(-16px);opacity:0}}
+@keyframes tout{to{transform:translateY(-16px);opacity:0}}
+
+/* ---------- phone ---------- */
+.phone{width:350px;max-width:100%;height:700px;border-radius:42px;padding:8px;background:#05070d;box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);flex:none;position:relative}
+.phone>.screen{width:100%;height:100%;border-radius:35px;display:flex;flex-direction:column;font-size:13px}
+.ph-head{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 4px;gap:8px}
+.ph-head h4{margin:0;font-size:20px;line-height:1.2}
+.ph-sub{font-size:11px;color:var(--ink2)}
+.ph-sub .num{color:var(--ac);font-weight:500}
+.icb{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:var(--ink2);cursor:pointer;font-size:14px;border:0;font-family:inherit}
+.icb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.search{margin:6px 14px 4px;height:38px;border-radius:13px;display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--ink3);font-size:13px}
+.cats{display:flex;gap:6px;padding:6px 14px 2px;overflow-x:auto;scrollbar-width:none}
+.cats button{font:inherit;font-size:12px;padding:4px 10px;border-radius:99px;cursor:pointer;color:var(--ink2);white-space:nowrap;display:flex;gap:5px;align-items:center}
+.cats button .num{font-size:10px;color:var(--ink3)}
+.cats button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:transparent}
+.cats button[aria-pressed="true"] .num{color:rgba(255,255,255,.8)}
+.stbar{display:flex;align-items:center;gap:10px;padding:6px 16px 4px;font-size:12px}
+.stbar button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink3);cursor:pointer;padding:2px 0;position:relative}
+.stbar button[aria-pressed="true"]{color:var(--ink);font-weight:600}
+.stbar button[aria-pressed="true"]::after{content:"";position:absolute;inset:auto 0 -3px;height:2px;border-radius:2px;background:var(--ac)}
+.stbar .sp{flex:1}
+.ph-body{flex:1;overflow-y:auto;padding:6px 12px 96px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}
+.ph-body.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:start}
+.ph-body.grid>*{min-width:0}
+.prow{border-radius:14px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;cursor:pointer;transition:transform .15s}
+.prow:active{transform:scale(.985)}
+.prow .top{display:flex;gap:10px;align-items:center}
+.prow .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.prow .nm{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .mt{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .mt2{font-size:10.5px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .bar{margin-inline-start:50px}
+.v-detail .prow{padding:10px}
+.v-detail .prow .bar{height:5px}
+.v-grid .prow{padding:8px}
+.v-grid .prow .top{flex-direction:column;align-items:stretch;gap:6px}
+.v-grid .prow .fi{width:100%;height:92px;border-radius:10px}
+.v-grid .prow .fi svg{width:34px;height:34px}
+.v-grid .prow .bar{margin:0}
+.v-grid .prow .act{position:absolute;top:12px;left:12px;background:rgb(var(--g) / .85)}
+.v-grid .prow{position:relative}
+.act{width:32px;height:32px;border-radius:10px;border:0;display:grid;place-items:center;background:rgb(var(--gl) / .1);color:var(--ink);cursor:pointer;flex:none;font-size:11px}
+.enter{animation:rin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes rin{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+.leave{animation:rout .3s forwards}
+@keyframes rout{to{opacity:0;transform:translateX(30px)}}
+.fab{position:absolute;bottom:92px;left:16px;width:52px;height:52px;border-radius:17px;border:0;background:var(--ac);color:#fff;font-size:26px;display:grid;place-items:center;cursor:pointer;z-index:5;box-shadow:0 10px 24px color-mix(in srgb,var(--ac) 45%,transparent);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.fab:hover{transform:rotate(90deg)}
+.nav{position:absolute;bottom:14px;left:16px;right:16px;height:60px;border-radius:22px;display:flex;align-items:center;justify-content:space-around;z-index:6;box-shadow:var(--shadow);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+.nav.hide{transform:translateY(90px);opacity:0}
+.nav button{font:inherit;border:0;background:transparent;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;cursor:pointer;z-index:1;width:66px;padding:6px 0;transition:color .3s}
+.nav button b{font-size:16px;line-height:1.15}
+.nav button[aria-pressed="true"]{color:#fff;font-weight:600}
+.pill{position:absolute;top:6px;height:46px;border-radius:16px;background:var(--ac);transition:left .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1)}
+.scr{display:none;flex:1;flex-direction:column;min-height:0}
+.scr.on{display:flex;animation:fadein .35s cubic-bezier(.22,1,.36,1)}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+.lst{border-radius:16px;overflow:hidden}
+.li{display:flex;align-items:center;gap:10px;padding:11px 12px;border-top:1px solid rgb(var(--gl) / .1);font-size:12px}
+.li:first-child{border-top:0}
+.li .grow{flex:1;min-width:0}
+.li small{display:block;color:var(--ink3);font-size:11px}
+.tg{width:42px;height:25px;border-radius:99px;background:rgb(var(--gl) / .25);position:relative;flex:none;border:0;cursor:pointer;transition:background .25s}
+.tg::after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:right .3s cubic-bezier(.22,1,.36,1)}
+.tg[aria-pressed="true"]{background:var(--ac)}
+.tg[aria-pressed="true"]::after{right:20px}
+.shield{display:flex;align-items:center;gap:4px;color:var(--ok);font-size:11px;font-weight:600}
+.menu{position:absolute;top:58px;left:14px;width:200px;border-radius:14px;padding:6px;z-index:31;transform-origin:top left;transform:scale(.9);opacity:0;transition:transform .25s cubic-bezier(.22,1,.36,1),opacity .2s;pointer-events:none;box-shadow:var(--shadow)}
+.menu.open{transform:none;opacity:1;pointer-events:auto}
+.menu button{display:flex;width:100%;justify-content:space-between;font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink);padding:8px 10px;border-radius:9px;cursor:pointer}
+.menu button:hover{background:rgb(var(--gl) / .08)}
+.menu button[aria-pressed="true"]{color:var(--ac);font-weight:600}
+.menu .sep{font-size:10px;color:var(--ink3);padding:6px 10px 2px}
+
+/* other-app mode + floating windows */
+.other{position:absolute;inset:0;z-index:50;border-radius:35px;overflow:hidden;background:#ECE5DD;display:none;flex-direction:column;color:#111;font-size:12px}
+.demo[data-t="dark"] .other{background:#0B141A;color:#E9EDEF}
+.other.on{display:flex;animation:fadein .35s}
+.oa-head{background:#075E54;color:#fff;padding:22px 14px 10px;display:flex;gap:10px;align-items:center}
+.demo[data-t="dark"] .oa-head{background:#1F2C34}
+.oa-head i{width:30px;height:30px;border-radius:50%;background:#9CC;display:block}
+.oa-body{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:78%;padding:7px 10px;border-radius:10px;background:#fff;align-self:flex-start;line-height:1.5}
+.msg.me{align-self:flex-end;background:#DCF8C6}
+.demo[data-t="dark"] .msg{background:#1F2C34} .demo[data-t="dark"] .msg.me{background:#005C4B}
+.flo{position:absolute;z-index:60;top:120px;left:12px;width:236px;border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.35);touch-action:none;cursor:grab;transition:left .45s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),border-radius .35s,padding .35s}
+.flo.drag{transition:none;cursor:grabbing}
+.flo .fh{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2)}
+.flo .fh b{color:var(--ink);font-size:12px}
+.flo .fh .sp{flex:1}
+.flo .fi{width:30px;height:30px;border-radius:8px}
+.flo .fi svg{width:16px;height:16px}
+.flo .it{display:flex;gap:8px;align-items:center;font-size:11px}
+.flo .it .grow{flex:1;min-width:0}
+.flo .it .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flo .it .bar{margin-top:3px}
+.flo.mini{width:56px;height:56px;padding:0;border-radius:28px;display:grid;place-items:center}
+.flo.mini>*:not(.ring){display:none}
+.ring{display:none;width:48px;height:48px;border-radius:50%;place-items:center;font:600 11px var(--f-num)}
+.flo.mini .ring{display:grid}
+.ring span{width:38px;height:38px;border-radius:50%;background:rgb(var(--g) / 1);display:grid;place-items:center;color:var(--ink)}
+.done-card{position:absolute;z-index:61;top:14px;left:12px;right:12px;border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;color:var(--ink);box-shadow:0 14px 36px rgba(0,0,0,.35);animation:tin .4s cubic-bezier(.22,1,.36,1);overflow:hidden}
+.done-card .grow{flex:1;min-width:0;font-size:12px}
+.done-card .grow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.done-card .tline{position:absolute;bottom:0;right:0;height:3px;background:var(--ok);animation:shrink 5s linear forwards}
+@keyframes shrink{from{width:100%}to{width:0}}
+
+/* ---------- PC ---------- */
+.win{width:1000px;height:600px;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.3);flex:none;display:flex;flex-direction:column;font-size:13px}
+.win .screen{flex:1;display:flex;flex-direction:column;min-height:0}
+.tbar{height:36px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:12px;color:var(--ink2);border-width:0 0 1px}
+.tbar .wc{display:flex;gap:20px;font-family:var(--f-num);color:var(--ink3)}
+.tools{display:flex;align-items:stretch;gap:2px;padding:8px 10px;border-width:0 0 1px}
+.tool{font:inherit;font-size:11px;border:0;background:transparent;color:var(--ink);border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:64px;transition:background .15s,transform .12s}
+.tool:hover{background:rgb(var(--gl) / .1)}
+.tool:active{transform:scale(.95)}
+.tool[disabled]{opacity:.35;cursor:default}
+.tool i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:14px;color:#fff}
+.tool.big i{background:var(--ac)}
+.tool i.c1{background:#10B981} .tool i.c2{background:#F59E0B} .tool i.c3{background:#64748B} .tool i.c4{background:#EF4444} .tool i.c5{background:#8B5CF6} .tool i.c6{background:#0EA5E9} .tool i.c7{background:#EC4899}
+.tsep{width:1px;background:rgb(var(--gl) / .14);margin:6px}
+.tools .search{margin:0 auto 0 0;width:220px;align-self:center;height:36px}
+.pcbody{flex:1;display:grid;grid-template-columns:180px 1fr;min-height:0;gap:10px;padding:10px}
+.side{border-radius:16px;padding:10px 8px;display:flex;flex-direction:column;gap:1px;overflow:auto}
+.side button{font:inherit;font-size:12px;border:0;background:transparent;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;cursor:pointer;text-align:right}
+.side button:hover{background:rgb(var(--gl) / .08)}
+.side button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ink);font-weight:600}
+.side .sep{font-size:10px;color:var(--ink3);font-weight:600;padding:9px 10px 3px}
+.tablebox{border-radius:16px;overflow:auto;min-width:0}
+table.dl{width:100%;border-collapse:collapse}
+table.dl th{position:sticky;top:0;font-size:11px;font-weight:600;color:var(--ink3);text-align:right;padding:9px 8px;background:rgb(var(--g) / var(--ga2));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgb(var(--gl) / .14);z-index:1;white-space:nowrap}
+table.dl td{padding:6px 8px;font-size:12px;border-bottom:1px solid rgb(var(--gl) / .08);white-space:nowrap;vertical-align:middle}
+table.dl tbody tr{transition:background .15s}
+table.dl tbody tr:hover td{background:rgb(var(--gl) / .06)}
+table.dl tbody tr.sel td{background:color-mix(in srgb,var(--ac) 20%,transparent)}
+.fn{display:flex;gap:8px;align-items:center;font-weight:600;max-width:240px}
+.fn .nm{overflow:hidden;text-overflow:ellipsis}
+.fn .fi{width:26px;height:26px;border-radius:7px}
+.fn .fi svg{width:15px;height:15px}
+.fn .fi .dur,.fn .fi .ext{display:none}
+.prog{display:flex;align-items:center;gap:8px;width:116px}
+.prog .bar{flex:1;height:5px}
+.sbar{display:flex;gap:18px;align-items:center;font-size:11px;color:var(--ink2);padding:7px 14px;border-width:1px 0 0}
+.sbar .sp{flex:1}
+.sbar .num{color:var(--ink)}
+.segs{display:flex;gap:3px;height:12px}
+.segs i{flex:1;border-radius:3px;background:rgb(var(--gl) / .14);position:relative;overflow:hidden}
+.segs i u{position:absolute;inset:0 0 0 auto;background:var(--ac);transition:width .45s}
+</style>
+
+</head>
+<body>
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="site-head" style="display:flex;flex-direction:column;gap:10px">
+    <a href="index.html" style="color:var(--pg-ink2);font-size:14px;text-decoration:none">→ موقع برق</a>
+    <h1>جرّب برق من هنا</h1>
+    <p class="lead">هاتف وحاسوب شغّالين قدامك وبيشاركوا نفس التحميلات: أضف رابط، أوقف واستأنف، غيّر طريقة العرض، افتح التورنت، وشوف النافذة العائمة فوق تطبيق تاني. ده عرض توضيحي على الصفحة، والتطبيق الحقيقي بنفس الشكل.</p>
+  </header>
+
+  <div class="pcard controls" role="group" aria-label="إعدادات الديمو">
+    <div class="ctl">الوضع <span class="seg" id="c-theme"><button type="button" data-v="dark" aria-pressed="true">داكن</button><button type="button" data-v="light" aria-pressed="false">فاتح</button></span></div>
+    <div class="ctl">الشفافية <span class="seg" id="c-glass"><button type="button" data-v="low" aria-pressed="false">خفيفة</button><button type="button" data-v="mid" aria-pressed="true">متوسطة</button><button type="button" data-v="high" aria-pressed="false">قوية</button></span></div>
+    <div class="ctl">اللون <span class="dots" id="c-accent"></span></div>
+    <div class="ctl">الهاتف <span class="seg" id="c-where"><button type="button" data-v="in" aria-pressed="true">داخل برق</button><button type="button" data-v="out" aria-pressed="false">فوق تطبيق تاني</button></span></div>
+    <div class="ctl">الحركة <span class="seg" id="c-motion"><button type="button" data-v="on" aria-pressed="true">تعمل</button><button type="button" data-v="off" aria-pressed="false">متوقفة</button></span></div>
+  </div>
+
+  <div class="demo" id="demo" data-t="dark" data-glass="mid">
+    <div class="stage">
+
+      <div>
+        <div class="phone"><div class="screen" id="ph">
+          <div class="ph-head">
+            <div><h4 id="ph-title">التحميلات</h4><div class="ph-sub" id="ph-sub"></div></div>
+            <div style="display:flex;gap:6px" id="ph-tools">
+              <button class="icb glass" type="button" id="ph-sortbtn" aria-label="الترتيب والعرض"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button>
+              <button class="icb glass" type="button" id="ph-viewbtn" aria-label="طريقة العرض"></button>
+            </div>
+          </div>
+
+          <div class="scr on" data-s="dl">
+            <div class="search glass">⌕ <span>ابحث أو الصق رابطًا</span></div>
+            <div class="cats" id="ph-cats"></div>
+            <div class="stbar" id="ph-st">
+              <button type="button" data-f="all" aria-pressed="true">الكل</button>
+              <button type="button" data-f="run" aria-pressed="false">نشطة</button>
+              <button type="button" data-f="done" aria-pressed="false">مكتملة</button>
+              <button type="button" data-f="stop" aria-pressed="false">متوقفة</button>
+              <span class="sp"></span>
+              <span style="font-size:11px;color:var(--ink3)" id="ph-sortlabel"></span>
+            </div>
+            <div class="ph-body v-compact" id="ph-list"></div>
+          </div>
+
+          <div class="scr" data-s="web">
+            <div class="ph-body" style="gap:12px">
+              <div class="search glass" style="margin:0;justify-content:space-between"><span>⌕ ابحث أو اكتب عنوانًا</span><span class="shield">⛉ <span class="num">1,363</span></span></div>
+              <div class="lst glass">
+                <div class="li"><span class="fi" style="background:color-mix(in srgb,#EF4444 16%,transparent);color:#EF4444"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10 9.5l5 2.5-5 2.5z"/></svg></span><div class="grow"><b>فيديو مكتشف في الصفحة</b><small><span class="num">1080p · 104 MB</span></small></div><button class="btn p" type="button" style="padding:6px 12px">تحميل</button></div>
+                <div class="li"><span class="shield" style="font-size:12px">⛉</span><div class="grow"><b>الحماية تعمل على هذا الموقع</b><small><span class="num">43</span> إعلانًا ومتتبعًا محظورًا في هذه الصفحة</small></div><button class="tg" type="button" aria-pressed="true" aria-label="الحماية"></button></div>
+              </div>
+              <p style="font-size:11px;color:var(--ink3)">المتصفح هيكمل بالشكل ده: عداد الحماية جوه شريط العنوان زي Brave.</p>
+            </div>
+          </div>
+
+          <div class="scr" data-s="dev">
+            <div class="ph-body" style="gap:10px">
+              <div class="prow glass2" style="cursor:default">
+                <div class="top"><span class="fi" style="background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><div class="grow"><div class="nm">IT-MGR</div><div class="mt"><span class="chip c-ok">متصل عبر الإنترنت</span></div></div></div>
+                <div style="display:flex;gap:6px"><button class="btn s" type="button" style="flex:1">إرسال رابط</button><button class="btn s" type="button" style="flex:1">إرسال ملف</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="scr" data-s="set">
+            <div class="ph-body" style="gap:10px">
+              <div class="lst glass">
+                <div class="li"><div class="grow">النافذة العائمة أثناء التحميل<small>جرّبها من «فوق تطبيق تاني» في شريط الديمو</small></div><button class="tg" type="button" aria-pressed="true" aria-label="النافذة العائمة"></button></div>
+                <div class="li"><div class="grow">نافذة صغيرة عند الاكتمال</div><button class="tg" type="button" aria-pressed="true" aria-label="نافذة الاكتمال"></button></div>
+                <div class="li"><div class="grow">التحميل عبر Wi-Fi فقط</div><button class="tg" type="button" aria-pressed="true" aria-label="Wi-Fi فقط"></button></div>
+                <div class="li"><div class="grow">متابعة مشاركة التورنت بعد الاكتمال</div><button class="tg" type="button" aria-pressed="false" aria-label="المشاركة"></button></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="fab" id="ph-fab" type="button" aria-label="إضافة تحميل">+</button>
+          <nav class="nav glass2" id="ph-nav">
+            <span class="pill" id="ph-pill"></span>
+            <button type="button" data-s="dl" data-t="التحميلات" aria-pressed="true"><b>↓</b>التحميلات</button>
+            <button type="button" data-s="web" data-t="المتصفح" aria-pressed="false"><b>◎</b>المتصفح</button>
+            <button type="button" data-s="dev" data-t="أجهزتي" aria-pressed="false"><b>▭</b>أجهزتي</button>
+            <button type="button" data-s="set" data-t="الإعدادات" aria-pressed="false"><b>⚙</b>الإعدادات</button>
+          </nav>
+          <div class="menu glass2" id="ph-menu"></div>
+          <div class="layer" id="ph-layer"></div>
+          <div class="toasts" id="ph-toasts"></div>
+
+          <div class="other" id="other">
+            <div class="oa-head"><i></i><div><b>محمد</b><div style="font-size:10px;opacity:.8">متصل الآن</div></div></div>
+            <div class="oa-body">
+              <div class="msg">بعتلك لينك الفيلم، نزّله وقولي</div>
+              <div class="msg me">ماشي، شغال عليه دلوقتي</div>
+              <div class="msg">الحجم كبير؟</div>
+              <div class="msg me">برق بيقولي فاضل دقيقتين</div>
+            </div>
+            <div class="flo glass2" id="flo">
+              <div class="ring" id="flo-ring"><span id="flo-pct"></span></div>
+              <div class="fh"><b>برق</b><span id="flo-sum"></span><span class="sp"></span><button class="act" type="button" id="flo-min" aria-label="تصغير" style="width:24px;height:24px">–</button></div>
+              <div id="flo-list" style="display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+          </div>
+        </div></div>
+        <p class="cap">جرّب: الفئات وأزرار الحالة، وزر العرض اللي فوق (مضغوط ← تفصيلي ← شبكة)، واضغط على التورنت تشوف الملفات والأقران. وفي وضع «فوق تطبيق تاني»: اسحب النافذة العائمة، واضغط «–» تصغّرها لدايرة.</p>
+      </div>
+
+      <div style="max-width:100%;min-width:0">
+        <div class="scrollx">
+          <div class="win"><div class="screen" id="pc">
+            <div class="tbar glass"><span>برق <span class="num">1.16</span></span><span class="wc">— ▢ ✕</span></div>
+            <div class="tools glass">
+              <button class="tool big" type="button" data-a="add"><i>+</i>إضافة رابط</button>
+              <button class="tool" type="button" data-a="resume"><i class="c1">▶</i>استئناف</button>
+              <button class="tool" type="button" data-a="pause"><i class="c2">❚❚</i>إيقاف</button>
+              <button class="tool" type="button" data-a="pauseall"><i class="c3">■</i>إيقاف الكل</button>
+              <button class="tool" type="button" data-a="del"><i class="c4">✕</i>حذف</button>
+              <span class="tsep"></span>
+              <button class="tool" type="button" data-a="sched"><i class="c5">◷</i>المجدول</button>
+              <button class="tool" type="button" data-a="phone"><i class="c6">▯</i>الهاتف</button>
+              <button class="tool" type="button" data-a="opts"><i class="c7">⚙</i>الخيارات</button>
+              <div class="search glass">⌕ <span>ابحث في التحميلات</span></div>
+            </div>
+            <div class="pcbody">
+              <aside class="side glass" id="pc-side"></aside>
+              <div class="tablebox glass">
+                <table class="dl">
+                  <thead><tr><th>اسم الملف</th><th>الحجم</th><th>التقدم</th><th>الحالة</th><th>السرعة</th><th>المتبقي</th><th>أُضيف</th></tr></thead>
+                  <tbody id="pc-rows"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="sbar glass"><span>↓ <span class="num" id="pc-down"></span></span><span>↑ <span class="num" id="pc-up"></span></span><span>نشطة <span class="num" data-c="run"></span></span><span class="sp"></span><span>▯ الهاتف متصل</span></div>
+            <div class="layer" id="pc-layer"></div>
+            <div class="toasts" id="pc-toasts" style="right:auto;width:320px;left:16px;top:auto;bottom:44px;align-items:stretch"></div>
+          </div></div>
+        </div>
+        <p class="cap" style="max-width:none">برق للكمبيوتر: شريط أدوات بأسماء واضحة زي IDM، وفئات على الجنب، وفيه كمان الشكل الكلاسيكي لو بتحبه.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+if(location.search.indexOf("embed")>=0){document.documentElement.classList.add("embed");document.documentElement.dataset.theme="dark";}
+
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const demo=$('#demo');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ACC=[['أزرق','#2F6BFF'],['بنفسجي','#7C5CFF'],['أخضر','#10B981'],['برتقالي','#F97316'],['وردي','#E8467C'],['رمادي','#64748B']];
+const MB=1048576, KB=1024;
+
+/* categories and icons */
+const CATS=[['all','الكل'],['video','فيديو'],['audio','صوت'],['apps','برامج'],['docs','مستندات'],['zip','مضغوطات'],['img','صور'],['torrent','تورنت']];
+const CATCOL={video:'#EF4444',audio:'#EC4899',apps:'#3B82F6',docs:'#F97316',zip:'#F59E0B',img:'#10B981',torrent:'#14B8A6',other:'#64748B'};
+const SVG={
+  doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+  zip:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 3v2m0 2v2m0 2v2"/><rect x="10.5" y="13" width="3" height="4" rx="1"/>',
+  audio:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.5"/><circle cx="17" cy="16" r="2.5"/>',
+  disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/>',
+  magnet:'<path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4z"/><path d="M6 8h4M14 8h4"/>',
+  file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  app:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 12h6M12 9v6"/>'
+};
+const ext=n=>(n.split('.').pop()||'').toLowerCase();
+function catOf(d){if(d.torrent)return'torrent';const e=ext(d.name);
+  if(['mp4','mkv','webm','mov'].includes(e))return'video';if(['mp3','m4a','flac','wav'].includes(e))return'audio';
+  if(['apk','exe','msi','iso'].includes(e))return'apps';if(['pdf','docx','txt','epub'].includes(e))return'docs';
+  if(['zip','rar','7z','xz','gz'].includes(e))return'zip';if(['jpg','jpeg','png','webp'].includes(e))return'img';return'other'}
+/* canvas previews: a small scene per file, the way a real thumbnail would look */
+function scene(seed,w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  const pals=[['#87A8D0','#F2D49B','#3E5C4A','#2C4234'],['#E8A87C','#F6E3B4','#5B4B6E','#3A2F48'],['#9FC6C0','#FDF6E3','#4F7A6A','#2F4F45'],['#B9C7E4','#FFE8A3','#6B7C93','#3B475A']];
+  const p=pals[seed%pals.length];x.fillStyle=p[0];x.fillRect(0,0,w,h);
+  x.fillStyle=p[1];x.beginPath();x.arc(w*(.25+.5*((seed*37)%10)/10),h*.32,h*.14,0,7);x.fill();
+  x.fillStyle=p[2];x.beginPath();x.moveTo(0,h*.7);x.quadraticCurveTo(w*.3,h*.42,w*.6,h*.66);x.quadraticCurveTo(w*.85,h*.5,w,h*.62);x.lineTo(w,h);x.lineTo(0,h);x.fill();
+  x.fillStyle=p[3];x.beginPath();x.moveTo(0,h*.86);x.quadraticCurveTo(w*.5,h*.68,w,h*.84);x.lineTo(w,h);x.lineTo(0,h);x.fill();
+  return c.toDataURL('image/jpeg',.82)}
+function appIcon(letter,color){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');
+  x.fillStyle=color;x.beginPath();x.roundRect?x.roundRect(0,0,96,96,24):x.rect(0,0,96,96);x.fill();
+  x.fillStyle='#fff';x.font='700 52px "IBM Plex Sans Arabic",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(letter,48,52);return c.toDataURL()}
+function iconHTML(d){const cat=catOf(d),col=CATCOL[cat];
+  if(d.thumb)return `<span class="fi"><img alt="" src="${d.thumb}">${cat==='video'?`<span class="play">▶</span><span class="dur num">${d.dur||''}</span>`:''}</span>`;
+  if(d.appIcon)return `<span class="fi"><img alt="" src="${d.appIcon}"></span>`;
+  const g=cat==='torrent'?'magnet':cat==='audio'?'audio':cat==='docs'?'doc':cat==='zip'?'zip':ext(d.name)==='iso'?'disc':cat==='apps'?'app':'file';
+  return `<span class="fi" style="background:color-mix(in srgb,${col} 16%,transparent);color:${col}"><svg viewBox="0 0 24 24">${SVG[g]}</svg>${g==='file'||g==='doc'||g==='zip'?`<span class="ext">${esc(ext(d.name).toUpperCase())}</span>`:''}</span>`}
+
+/* data */
+let seq=0;
+const mk=o=>Object.assign({id:++seq,speed:0,up:0,state:'run',date:'اليوم',host:''},o);
+const D=[
+  mk({name:'ubuntu-24.04-desktop-amd64.iso',host:'releases.ubuntu.com',size:5800*MB,done:2100*MB,base:9.4*MB,date:'اليوم 18:02'}),
+  mk({name:'Big Buck Bunny 1080p',torrent:true,host:'magnet',size:263.6*MB,done:61*MB,base:2.4*MB,upBase:340*KB,seeds:14,peers:31,ratio:.08,date:'اليوم 17:58',
+      files:[['Big Buck Bunny.mp4',263.3*MB,1],['Big Buck Bunny.en.srt',140,1],['poster.jpg',303*KB,1]]}),
+  mk({name:'Sample_video_1080p.mp4',host:'sample-videos.com',size:104*MB,done:21*MB,base:3.3*MB,dur:'4:12',date:'اليوم 17:55'}),
+  mk({name:'podcast-episode-12.mp3',host:'archive.org',size:58*MB,done:12*MB,state:'pause',base:2*MB,date:'اليوم 17:41'}),
+  mk({name:'Notes-Pro-3.2.apk',host:'f-droid.org',size:14.2*MB,done:14.2*MB,state:'ok',date:'اليوم 15:20',app:['N','#F59E0B']}),
+  mk({name:'wallpaper-4k.jpg',host:'unsplash.com',size:6.4*MB,done:6.4*MB,state:'ok',date:'اليوم 14:40'}),
+  mk({name:'release-files.zip',host:'github.com',size:236.1*MB,done:236.1*MB,state:'ok',date:'اليوم 14:07'}),
+  mk({name:'debian-12.5.0-amd64-netinst',torrent:true,host:'magnet',size:628*MB,done:628*MB,state:'seed',upBase:150*KB,seeds:210,peers:12,ratio:.62,date:'أمس 22:10',
+      files:[['debian-12.5.0-amd64-netinst.iso',628*MB,1]]}),
+  mk({name:'annual-report-2026.pdf',host:'example.org',size:8.2*MB,done:8.2*MB,state:'ok',date:'أمس 21:18'}),
+  mk({name:'100Mb.dat',host:'proof.ovh.net',size:100*MB,done:0,state:'fail',base:2*MB,err:'الخادم رفض الطلبات الكثيرة (429)',date:'أمس 12:02'}),
+];
+function prep(d){if(['video','img'].includes(catOf(d))&&!d.thumb)d.thumb=scene(d.id,160,110);if(d.app&&!d.appIcon)d.appIcon=appIcon(d.app[0],d.app[1]);return d}
+D.forEach(prep);
+
+const fb=b=>{if(b<1024)return Math.round(b)+' B';const u=['KB','MB','GB'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<2);return b.toFixed(b<10?2:1)+' '+u[i]};
+const short=(a,b)=>{const x=fb(a).split(' '),y=fb(b).split(' ');return (x[1]===y[1]?x[0]:fb(a))+' / '+fb(b)};
+const ft=s=>{if(!isFinite(s)||s<=0)return'—';s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const pct=d=>d.size?Math.min(100,d.done/d.size*100):0;
+const ST={run:['جارٍ التحميل','c-run'],pause:['متوقف مؤقتًا','c-pause'],ok:['مكتمل','c-ok'],fail:['فشل','c-fail'],seed:['مشاركة','c-seed']};
+const STS={run:'جارٍ',pause:'متوقف',ok:'مكتمل',fail:'فشل',seed:'مشاركة'};
+const N=s=>`<span class="num">${s}</span>`;
+const isDone=d=>d.state==='ok'||d.state==='seed';
+const stMatch=(d,f)=>f==='all'||(f==='run'&&d.state==='run')||(f==='done'&&isDone(d))||(f==='stop'&&(d.state==='pause'||d.state==='fail'));
+const catMatch=(d,c)=>c==='all'||catOf(d)===c;
+let phCat='all',phSt='all',view='compact',sortBy='new',pcF='all',sel=null,detailId=null,progId=null;
+
+/* ---------- controls ---------- */
+function seg(id,fn){$$('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v)}))}
+seg('c-theme',v=>demo.dataset.t=v);
+seg('c-glass',v=>demo.dataset.glass=v);
+seg('c-motion',v=>demo.classList.toggle('nomo',v==='off'));
+seg('c-where',v=>{$('#other').classList.toggle('on',v==='out');paintFloat()});
+try{const dt=document.documentElement.dataset.theme;if(dt==='light'||(!dt&&matchMedia('(prefers-color-scheme: light)').matches)){demo.dataset.t='light';$$('#c-theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='light'))}}catch(e){}
+ACC.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.title=a[0];b.setAttribute('aria-label',a[0]);b.style.background=a[1];b.setAttribute('aria-pressed',i===0);
+  b.onclick=()=>{$$('#c-accent button').forEach(x=>x.setAttribute('aria-pressed',x===b));demo.style.setProperty('--ac',a[1])};$('#c-accent').appendChild(b)});
+
+/* ---------- layers ---------- */
+function openLayer(layer,html){layer.innerHTML='<div class="scrim"></div>'+html;layer.offsetWidth;requestAnimationFrame(()=>layer.classList.add('open'));$('.scrim',layer).onclick=()=>closeLayer(layer)}
+function closeLayer(layer){layer.classList.remove('open');if(layer.id==='ph-layer')detailId=null;if(layer.id==='pc-layer')progId=null;setTimeout(()=>{if(!layer.classList.contains('open'))layer.innerHTML=''},400)}
+function toast(box,html){const t=document.createElement('div');t.className='toast glass2';t.innerHTML=html;box.appendChild(t);setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),260)},2600)}
+const phLayer=$('#ph-layer'),pcLayer=$('#pc-layer');
+
+/* ---------- phone list ---------- */
+const phList=$('#ph-list');let phEl={};
+const VIEWS={compact:['مضغوط','<path d="M4 6h16M4 12h16M4 18h16"/>'],detail:['تفصيلي','<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/>'],grid:['شبكة','<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>']};
+function setView(v){view=v;phList.className='ph-body v-'+v+(v==='grid'?' grid':'');$('#ph-viewbtn').innerHTML=`<svg viewBox="0 0 24 24">${VIEWS[v][1]}</svg>`;$('#ph-viewbtn').title='العرض: '+VIEWS[v][0];rebuild()}
+function rebuild(){phList.innerHTML='';phEl={};sorted().forEach(d=>ensurePh(d));paintAll()}
+function sorted(){const a=[...D];if(sortBy==='name')a.sort((x,y)=>x.name.localeCompare(y.name));else if(sortBy==='size')a.sort((x,y)=>y.size-x.size);else if(sortBy==='state'){const o={run:0,pause:1,fail:2,seed:3,ok:4};a.sort((x,y)=>o[x.state]-o[y.state])}return a}
+function ensurePh(d,fresh){if(phEl[d.id])return;const e=document.createElement('div');e.className='prow glass2'+(fresh?' enter':'');e.dataset.id=d.id;
+  e.innerHTML=`<div class="top">${iconHTML(d)}<div class="grow"><div class="nm"></div><div class="mt"></div>${view!=='compact'?'<div class="mt2"></div>':''}</div><button class="act" type="button"></button></div><div class="bar"><i></i></div>`;
+  $('.nm',e).textContent=d.name;fresh?phList.prepend(e):phList.appendChild(e);phEl[d.id]=e}
+function metaLine(d){const p=Math.floor(pct(d));
+  if(d.torrent&&d.state==='run')return `${N(p+'%')} · ↓ ${N(fb(d.speed)+'/s')} ↑ ${N(fb(d.up)+'/s')}`;
+  if(d.state==='run')return `${N(p+'%')} · ${N(short(d.done,d.size))} · ${N(fb(d.speed)+'/s')}`;
+  if(d.state==='seed')return `<span class="c-seed">مشاركة</span> · ↑ ${N(fb(d.up)+'/s')} · النسبة ${N(d.ratio.toFixed(2))}`;
+  if(d.state==='pause')return `<span class="c-pause">متوقف</span> · ${N(short(d.done,d.size))}`;
+  if(d.state==='fail')return `<span class="c-fail">فشل</span> · ${esc(d.err||'')}`;
+  return `${N(fb(d.size))} · ${esc(d.date)}`}
+function meta2(d){if(view==='grid')return d.state==='run'?`متبقٍ ${N(ft((d.size-d.done)/d.speed))}`:'';
+  if(d.torrent)return `${N(d.seeds)} بذرة · ${N(d.peers)} نظير · ${d.files.length} ملفات`;
+  if(d.state==='run')return `متبقٍ ${N(ft((d.size-d.done)/d.speed))} · ${N(16)} اتصالًا · ${N(esc(d.host))}`;
+  return `${N(esc(d.host))} · ${esc(d.date)}`}
+function paintPh(d){const e=phEl[d.id];if(!e)return;const cls=ST[d.state][1].slice(2);
+  $('.mt',e).innerHTML=view==='grid'&&d.state!=='run'?`${N(fb(d.size))} · <span class="${ST[d.state][1]}">${STS[d.state]}</span>`:metaLine(d);
+  const m2=$('.mt2',e);if(m2)m2.innerHTML=meta2(d);
+  const b=$('.bar',e);b.className='bar '+cls;b.hidden=d.state==='ok';$('i',b).style.width=pct(d)+'%';
+  const a=$('.act',e);a.textContent=d.state==='run'?'❚❚':d.state==='seed'?'■':d.state==='ok'?'↗':d.state==='fail'?'↻':'▶';
+  a.setAttribute('aria-label',{run:'إيقاف مؤقت',seed:'إيقاف المشاركة',ok:'فتح',fail:'إعادة المحاولة',pause:'استئناف'}[d.state]);
+  e.hidden=!(catMatch(d,phCat)&&stMatch(d,phSt))}
+function cats(){const box=$('#ph-cats');box.innerHTML=CATS.map(([k,l])=>{const n=D.filter(d=>catMatch(d,k)).length;if(k!=='all'&&!n)return'';return `<button type="button" class="glass" data-c="${k}" aria-pressed="${phCat===k}">${l} ${N(n)}</button>`}).join('')}
+$('#ph-cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;phCat=b.dataset.c;cats();paintAll()});
+$$('#ph-st button').forEach(b=>b.addEventListener('click',()=>{$$('#ph-st button').forEach(x=>x.setAttribute('aria-pressed',x===b));phSt=b.dataset.f;paintAll()}));
+$('#ph-viewbtn').onclick=()=>setView(view==='compact'?'detail':view==='detail'?'grid':'compact');
+const menu=$('#ph-menu');
+const SORTS=[['new','الأحدث'],['state','الحالة'],['size','الأكبر'],['name','الاسم']];
+function drawMenu(){menu.innerHTML='<div class="sep">ترتيب حسب</div>'+SORTS.map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${sortBy===k}">${l}<span>${sortBy===k?'✓':''}</span></button>`).join('')+'<div class="sep">طريقة العرض</div>'+Object.entries(VIEWS).map(([k,v])=>`<button type="button" data-v="${k}" aria-pressed="${view===k}">${v[0]}<span>${view===k?'✓':''}</span></button>`).join('');
+  $('#ph-sortlabel').textContent='الترتيب: '+SORTS.find(s=>s[0]===sortBy)[1]}
+$('#ph-sortbtn').onclick=e=>{e.stopPropagation();drawMenu();menu.classList.toggle('open')};
+menu.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.s){sortBy=b.dataset.s;rebuild()}if(b.dataset.v)setView(b.dataset.v);drawMenu();setTimeout(()=>menu.classList.remove('open'),150)});
+$('#ph').addEventListener('click',e=>{if(!e.target.closest('#ph-menu')&&!e.target.closest('#ph-sortbtn'))menu.classList.remove('open')});
+
+/* ---------- PC ---------- */
+const pcRows=$('#pc-rows');const pcEl={};
+function ensurePc(d,fresh){if(pcEl[d.id])return;const r=document.createElement('tr');r.dataset.id=d.id;if(fresh)r.className='enter';
+  r.innerHTML=`<td><div class="fn">${iconHTML(d)}<span class="nm"></span></div></td><td>${N('')}</td><td><div class="prog"><div class="bar"><i></i></div><span class="num pc"></span></div></td><td><span class="chip"></span></td><td><span class="num sp"></span></td><td><span class="num tl"></span></td><td class="dt"></td>`;
+  $('.nm',r).textContent=d.name;$('td:nth-child(2) .num',r).textContent=fb(d.size);$('.dt',r).textContent=d.date;fresh?pcRows.prepend(r):pcRows.appendChild(r);pcEl[d.id]=r}
+const pcMatch=(d,f)=>f==='all'||(f==='run'&&d.state==='run')||(f==='unf'&&!isDone(d))||(f==='done'&&isDone(d))||(f==='fail'&&d.state==='fail')||(f.startsWith('c:')&&catOf(d)===f.slice(2));
+function paintPc(d){const r=pcEl[d.id];if(!r)return;const [lab,cls]=ST[d.state];const p=pct(d);
+  const c=$('.chip',r);c.className='chip '+cls;c.textContent=lab;
+  const b=$('.bar',r);b.className='bar '+cls.slice(2);$('i',b).style.width=p+'%';$('.pc',r).textContent=(p>0&&p<10?p.toFixed(1):Math.floor(p))+'%';
+  $('.sp',r).textContent=d.state==='run'?fb(d.speed)+'/s':d.state==='seed'?'↑ '+fb(d.up)+'/s':'';
+  $('.tl',r).textContent=d.state==='run'?ft((d.size-d.done)/d.speed):'—';
+  r.hidden=!pcMatch(d,pcF);r.classList.toggle('sel',sel===d.id)}
+function side(){const groups=[['all','كل التحميلات'],['run','نشطة'],['unf','غير مكتملة'],['done','مكتملة'],['fail','فشل']];
+  const cs=CATS.slice(1).map(([k,l])=>['c:'+k,l]);
+  const row=([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${pcF===k}">${l} ${N(D.filter(d=>pcMatch(d,k)).length)}</button>`;
+  $('#pc-side').innerHTML=groups.map(row).join('')+'<div class="sep">الفئات</div>'+cs.map(row).join('')+'<div class="sep">القوائم</div><button type="button" data-f="all" aria-pressed="false">القائمة الرئيسية '+N(2)+'</button>'}
+$('#pc-side').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pcF=b.dataset.f;side();paintAll()});
+pcRows.addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;sel=+r.dataset.id;paintAll()});
+pcRows.addEventListener('dblclick',e=>{const r=e.target.closest('tr');if(!r)return;sel=+r.dataset.id;openProg(byId(sel))});
+
+/* ---------- paint everything ---------- */
+function paintAll(){D.forEach(d=>{ensurePh(d);ensurePc(d);paintPh(d);paintPc(d)});
+  const act=D.filter(d=>d.state==='run').length,down=D.reduce((s,d)=>s+(d.state==='run'?d.speed:0),0),up=D.reduce((s,d)=>s+(d.up||0),0);
+  $('#ph-sub').innerHTML=act?`${act} نشطة · ↓ ${N(fb(down)+'/s')}`:'لا توجد تحميلات نشطة';
+  $('#pc-down').textContent=fb(down)+'/s';$('#pc-up').textContent=fb(up)+'/s';
+  $$('[data-c="run"]').forEach(e=>e.textContent=act);
+  const sd=byId(sel);$$('#pc .tool').forEach(t=>{const a=t.dataset.a;t.disabled=(a==='resume'&&!(sd&&(sd.state==='pause'||sd.state==='fail')))||(a==='pause'&&!(sd&&(sd.state==='run'||sd.state==='seed')))||(a==='del'&&!sd)||(a==='pauseall'&&!act)});
+  if(detailId)paintDetail();if(progId)paintProg();paintFloat()}
+
+/* ---------- actions ---------- */
+const byId=id=>D.find(d=>d.id===+id);
+function toggle(d){if(d.state==='run'){d.state='pause';d.speed=0;d.up=0}else if(d.state==='seed'){d.state='ok';d.up=0}else if(d.state==='pause'||d.state==='fail'){d.state='run';d.err=null}paintAll()}
+function remove(d,withFile){const i=D.indexOf(d);if(i<0)return;D.splice(i,1);
+  for(const m of [phEl,pcEl]){const e=m[d.id];if(e){e.classList.add('leave');setTimeout(()=>e.remove(),300)}delete m[d.id]}
+  if(sel===d.id)sel=null;cats();side();paintAll();const msg=withFile?'حُذف التحميل والملف':'أُزيل من القائمة';toast($('#ph-toasts'),msg);toast($('#pc-toasts'),msg)}
+function add(url){url=(url||'').trim();if(!url)return false;
+  let name=url.split(/[?#]/)[0].split('/').filter(Boolean).pop()||'file.bin';try{name=decodeURIComponent(name)}catch(e){}
+  const torrent=url.startsWith('magnet:');if(torrent){const m=url.match(/dn=([^&]+)/);name=m?decodeURIComponent(m[1].replace(/\+/g,' ')):'تورنت جديد'}
+  else if(!name.includes('.'))name+='.bin';
+  let host='';try{host=torrent?'magnet':new URL(url).host}catch(e){host='رابط'}
+  const size=(30+Math.random()*90)*MB;
+  const d=prep(mk({name,host,size,done:0,base:(2+Math.random()*5)*MB,date:'الآن',torrent,upBase:torrent?200*KB:0,seeds:torrent?8:0,peers:torrent?20:0,ratio:0,files:torrent?[[name+'.mkv',size,1]]:null}));
+  D.unshift(d);ensurePh(d,true);ensurePc(d,true);cats();side();paintAll();return true}
+
+/* phone interactions */
+phList.addEventListener('click',e=>{const row=e.target.closest('.prow');if(!row)return;const d=byId(row.dataset.id);if(!d)return;
+  if(e.target.closest('.act')){if(d.state==='ok')toast($('#ph-toasts'),'فتح '+esc(d.name));else toggle(d);return}openDetail(d)});
+function openDetail(d){detailId=d.id;const t=d.torrent;
+  openLayer(phLayer,`<div class="sheet glass2"><div class="handle"></div>
+    <div style="display:flex;gap:10px;align-items:center">${iconHTML(d)}<div style="min-width:0;flex:1"><div style="font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</div><span class="chip" data-k="chip"></span></div><span class="num" data-k="pct" style="font-size:22px;font-weight:600;color:var(--ac)"></span></div>
+    <div class="bar" data-k="bar" style="height:5px"><i></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)"><span class="num" data-k="size"></span><span data-k="speed"></span></div>
+    ${t?`<div class="tabs" id="t-tabs"><button type="button" data-t="files" aria-pressed="true">الملفات</button><button type="button" data-t="peers" aria-pressed="false">الأقران</button><button type="button" data-t="trk" aria-pressed="false">المتتبعات</button><button type="button" data-t="info" aria-pressed="false">معلومات</button></div><div id="t-pane" class="tlist" style="min-height:120px"></div>`
+       :`<dl class="kv"><dt>المتبقي</dt><dd><span class="num" data-k="left"></span></dd><dt>الاتصالات</dt><dd>${N(16)}</dd><dt>المصدر</dt><dd>${N(esc(d.host))}</dd><dt>الحفظ في</dt><dd>${N('Download/Barq/'+({video:'Video',audio:'Music',apps:'Programs',docs:'Documents',zip:'Compressed',img:'Pictures'}[catOf(d)]||'Other'))}</dd><dt>أُضيف</dt><dd>${esc(d.date)}</dd></dl>`}
+    <div style="display:flex;gap:8px"><button class="btn p" type="button" data-k="main" style="flex:1"></button><button class="btn s" type="button" data-k="copy">${t?'نسخ المغناطيس':'نسخ الرابط'}</button><button class="btn d" type="button" data-k="del">حذف</button></div></div>`);
+  if(t){$$('#t-tabs button',phLayer).forEach(b=>b.onclick=()=>{$$('#t-tabs button',phLayer).forEach(x=>x.setAttribute('aria-pressed',x===b));tPane(b.dataset.t)});tPane('files')}
+  $('[data-k=main]',phLayer).onclick=()=>{const x=byId(detailId);if(!x)return;if(x.state==='ok'){closeLayer(phLayer);toast($('#ph-toasts'),'فتح '+esc(x.name))}else toggle(x)};
+  $('[data-k=copy]',phLayer).onclick=()=>toast($('#ph-toasts'),'نُسخ');
+  $('[data-k=del]',phLayer).onclick=()=>{const x=byId(detailId);closeLayer(phLayer);setTimeout(()=>askDelete(phLayer,x),250)};
+  paintDetail()}
+let tTab='files';
+function tPane(k){tTab=k;const d=byId(detailId);const p=$('#t-pane',phLayer);if(!d||!p)return;const P=pct(d)/100;
+  if(k==='files')p.innerHTML=d.files.map(([n,s,on],i)=>`<div><input type="checkbox" ${on?'checked':''} aria-label="${esc(n)}" style="accent-color:var(--ac)"><div class="grow"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(n)}</div><small>${N(fb(s))} · ${N(Math.min(100,Math.floor(P*100*(i?1.4:1)))+'%')}</small><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,P*100*(i?1.4:1))}%"></i></div></div></div>`).join('');
+  if(k==='peers')p.innerHTML=[['qBittorrent 4.6','DE','820 KB/s','12 KB/s'],['Transmission 4.0','NL','610 KB/s','40 KB/s'],['uTorrent 3.6','EG','390 KB/s','110 KB/s'],['Deluge 2.1','US','280 KB/s','0 B/s'],['libtorrent','FR','190 KB/s','62 KB/s']].map(r=>`<div><span class="num" style="width:22px;color:var(--ink3)">${r[1]}</span><div class="grow">${esc(r[0])}<small> · ↓ ${N(r[2])} ↑ ${N(r[3])}</small></div></div>`).join('');
+  if(k==='trk')p.innerHTML=['udp://tracker.opentrackr.org:1337','udp://open.stealth.si:80','DHT','PeX'].map((t,i)=>`<div><div class="grow">${N(t)}</div><span class="chip c-ok">${i<2?'يعمل':'مفعّل'}</span></div>`).join('');
+  if(k==='info')p.innerHTML=`<div><div class="grow">البذور / الأقران</div>${N(d.seeds+' / '+d.peers)}</div><div><div class="grow">نسبة المشاركة</div>${N(d.ratio.toFixed(2))}</div><div><div class="grow">المرفوع</div>${N(fb(d.ratio*d.size))}</div><div><div class="grow">البصمة</div>${N('dd8255ec…a1f8')}</div>`}
+function paintDetail(){const d=byId(detailId);const k=n=>$(`[data-k=${n}]`,phLayer);if(!d||!k('chip'))return;const[lab,cls]=ST[d.state];
+  k('chip').className='chip '+cls;k('chip').textContent=lab;k('pct').textContent=Math.floor(pct(d))+'%';
+  k('bar').className='bar '+cls.slice(2);$('i',k('bar')).style.width=pct(d)+'%';k('size').textContent=short(d.done,d.size);
+  k('speed').innerHTML=d.state==='run'?(d.torrent?`↓ ${N(fb(d.speed)+'/s')} ↑ ${N(fb(d.up)+'/s')}`:N(fb(d.speed)+'/s')):d.state==='seed'?`↑ ${N(fb(d.up)+'/s')}`:'';
+  if(k('left'))k('left').textContent=d.state==='run'?ft((d.size-d.done)/d.speed):'—';
+  k('main').textContent={run:'إيقاف مؤقت',seed:'إيقاف المشاركة',ok:'فتح',fail:'إعادة المحاولة',pause:'استئناف'}[d.state];
+  if(d.torrent&&tTab==='files')tPane('files')}
+function askDelete(layer,d){if(!d)return;
+  openLayer(layer,`<div class="dlg glass2"><h3>حذف تحميل واحد؟</h3><p style="font-size:13px;color:var(--ink2)">${N(esc(d.name))}</p>
+   <div style="display:flex;flex-direction:column;gap:8px"><button class="btn d" type="button" data-k="f">حذف الملف أيضًا</button><button class="btn s" type="button" data-k="l">من القائمة فقط</button><button class="btn g" type="button" data-k="c">إلغاء</button></div></div>`);
+  $('[data-k=f]',layer).onclick=()=>{closeLayer(layer);remove(d,true)};$('[data-k=l]',layer).onclick=()=>{closeLayer(layer);remove(d,false)};$('[data-k=c]',layer).onclick=()=>closeLayer(layer)}
+function openAdd(layer,isPC){
+  const box=isPC?`<div class="dlg glass2" style="width:min(520px,90%)">`:`<div class="sheet glass2"><div class="handle"></div>`;
+  openLayer(layer,`${box}<h3>إضافة تحميل</h3><p style="font-size:12px;color:var(--ink2)">رابط أو مغناطيس تورنت، في كل سطر واحد</p>
+    <textarea class="field" rows="3" placeholder="https://"></textarea>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn s" type="button" data-k="ex">مثال رابط</button><button class="btn s" type="button" data-k="mag">مثال تورنت</button></div>
+    <div style="display:flex;gap:8px"><button class="btn p" type="button" data-k="go" style="flex:1">بدء التحميل</button><button class="btn s" type="button" data-k="later">لاحقًا</button><button class="btn g" type="button" data-k="c">إلغاء</button></div></div>`);
+  const ta=$('textarea',layer);
+  const ex=['https://download.blender.org/release/Blender4.2/blender-4.2.0-windows-x64.msi','https://cdn.media.ccc.de/congress/2023/h264-hd/talk-intro.mp4','https://archive.org/download/sample/lecture-notes.pdf','https://files.example.org/holiday-photo.jpg'];
+  $('[data-k=ex]',layer).onclick=()=>{ta.value=ex[Math.floor(Math.random()*ex.length)]};
+  $('[data-k=mag]',layer).onclick=()=>{ta.value='magnet:?xt=urn:btih:08ada5a7a6183aae1e09d831df6748d566095a10&dn=Sintel+4K'};
+  $('[data-k=c]',layer).onclick=()=>closeLayer(layer);
+  const go=paused=>{const lines=ta.value.split('\n').filter(s=>s.trim());if(!lines.length){ta.style.borderColor='var(--bad)';ta.focus();return}closeLayer(layer);
+    setTimeout(()=>lines.forEach(u=>{if(add(u)&&paused){D[0].state='pause';paintAll()}}),250)};
+  $('[data-k=go]',layer).onclick=()=>go(false);$('[data-k=later]',layer).onclick=()=>go(true)}
+$('#ph-fab').onclick=()=>openAdd(phLayer,false);
+
+/* nav with a sliding pill; hides while scrolling down */
+const nav=$('#ph-nav'),pill=$('#ph-pill');
+function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+$$('button',nav).forEach(b=>b.addEventListener('click',()=>{$$('button',nav).forEach(x=>x.setAttribute('aria-pressed',x===b));movePill(b);
+  $$('#ph .scr').forEach(s=>s.classList.toggle('on',s.dataset.s===b.dataset.s));$('#ph-title').textContent=b.dataset.t;
+  const dl=b.dataset.s==='dl';$('#ph-fab').hidden=!dl;$('#ph-tools').style.visibility=dl?'visible':'hidden';$('#ph-sub').style.visibility=dl?'visible':'hidden'}));
+let lastY=0;phList.addEventListener('scroll',()=>{const y=phList.scrollTop;nav.classList.toggle('hide',y>lastY&&y>40);lastY=y});
+$$('#ph .tg').forEach(t=>t.addEventListener('click',()=>t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true')));
+
+/* PC toolbar + progress window */
+$$('#pc .tool').forEach(t=>t.addEventListener('click',()=>{const d=byId(sel);switch(t.dataset.a){
+  case'add':openAdd(pcLayer,true);break;
+  case'resume':if(d)toggle(d);break;case'pause':if(d)toggle(d);break;
+  case'pauseall':D.forEach(x=>{if(x.state==='run'){x.state='pause';x.speed=0;x.up=0}});paintAll();break;
+  case'del':if(d)askDelete(pcLayer,d);break;
+  default:toast($('#pc-toasts'),esc(t.textContent.trim())+': خارج نطاق الديمو')}}));
+function openProg(d){if(!d)return;progId=d.id;
+  openLayer(pcLayer,`<div class="dlg glass2" style="width:min(520px,90%)">
+   <div style="display:flex;gap:12px;align-items:center">${iconHTML(d)}<div style="flex:1;min-width:0"><div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</div><div style="font-size:11px;color:var(--ink3)">${N(esc(d.host))}</div></div><span class="num" data-k="pct" style="font-size:26px;font-weight:600;color:var(--ac)"></span></div>
+   <div class="bar" data-k="bar" style="height:6px"><i></i></div>
+   <dl class="kv" style="grid-template-columns:auto 1fr auto 1fr"><dt>الحالة</dt><dd><span class="chip" data-k="chip"></span></dd><dt>السرعة</dt><dd><span class="num" data-k="speed"></span></dd><dt>تم</dt><dd><span class="num" data-k="size"></span></dd><dt>المتبقي</dt><dd><span class="num" data-k="left"></span></dd></dl>
+   <div style="font-size:11px;color:var(--ink3)">${d.torrent?'القطع':'الاتصالات'} (${N(8)})</div>
+   <div class="segs" data-k="segs">${'<i><u></u></i>'.repeat(8)}</div>
+   <div style="display:flex;gap:8px"><button class="btn p" type="button" data-k="main"></button><button class="btn s" type="button" data-k="hide">إخفاء</button><button class="btn g" type="button" data-k="cancel">إلغاء التحميل</button></div></div>`);
+  $('[data-k=main]',pcLayer).onclick=()=>{const x=byId(progId);if(x&&x.state!=='ok')toggle(x);else closeLayer(pcLayer)};
+  $('[data-k=hide]',pcLayer).onclick=()=>closeLayer(pcLayer);
+  $('[data-k=cancel]',pcLayer).onclick=()=>{const x=byId(progId);closeLayer(pcLayer);if(x)setTimeout(()=>askDelete(pcLayer,x),300)};
+  paintProg()}
+function paintProg(){const d=byId(progId);const k=n=>$(`[data-k=${n}]`,pcLayer);if(!d||!k('pct'))return;const p=pct(d),[lab,cls]=ST[d.state];
+  k('pct').textContent=Math.floor(p)+'%';k('bar').className='bar '+cls.slice(2);$('i',k('bar')).style.width=p+'%';k('chip').className='chip '+cls;k('chip').textContent=lab;
+  k('speed').textContent=d.state==='run'?fb(d.speed)+'/s':'—';k('size').textContent=short(d.done,d.size);k('left').textContent=d.state==='run'?ft((d.size-d.done)/d.speed):'—';
+  k('main').textContent={run:'إيقاف مؤقت',seed:'إيقاف المشاركة',ok:'إغلاق',fail:'إعادة المحاولة',pause:'استئناف'}[d.state];
+  $$('u',k('segs')).forEach((u,i)=>{const off=[0,.12,.05,.2,.08,.15,.02,.1][i];u.style.width=Math.max(0,Math.min(100,(p/100+off*(1-p/100))*100))+'%'})}
+
+/* ---------- floating window over another app ---------- */
+const flo=$('#flo'),other=$('#other');
+function paintFloat(){if(!other.classList.contains('on'))return;const act=D.filter(d=>d.state==='run');
+  $('#flo-sum').innerHTML=act.length?`${N(act.length)} نشطة · ${N(fb(act.reduce((s,d)=>s+d.speed,0))+'/s')}`:'لا توجد تحميلات نشطة';
+  const tot=act.reduce((s,d)=>s+d.size,0),dn=act.reduce((s,d)=>s+d.done,0),P=tot?dn/tot*100:100;
+  $('#flo-ring').style.background=`conic-gradient(var(--ac) ${P}%, rgb(var(--gl) / .2) 0)`;$('#flo-pct').textContent=Math.floor(P)+'%';
+  $('#flo-list').innerHTML=act.slice(0,3).map(d=>`<div class="it">${iconHTML(d)}<div class="grow"><div class="nm">${esc(d.name)}</div><div style="color:var(--ink2)">${N(Math.floor(pct(d))+'%')} · ${N(fb(d.speed)+'/s')} · ${N(ft((d.size-d.done)/d.speed))}</div><div class="bar run"><i style="width:${pct(d)}%"></i></div></div><button class="act" type="button" data-id="${d.id}" style="width:26px;height:26px">❚❚</button></div>`).join('')}
+$('#flo-list').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)toggle(byId(b.dataset.id))});
+$('#flo-min').onclick=e=>{e.stopPropagation();flo.classList.add('mini');snap()};
+let drag=null;
+flo.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=flo.getBoundingClientRect(),o=other.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top,o,moved:false,x0:e.clientX,y0:e.clientY};flo.classList.add('drag');flo.setPointerCapture(e.pointerId)});
+flo.addEventListener('pointermove',e=>{if(!drag)return;if(Math.abs(e.clientX-drag.x0)+Math.abs(e.clientY-drag.y0)>4)drag.moved=true;
+  const x=Math.max(0,Math.min(drag.o.width-flo.offsetWidth,e.clientX-drag.o.left-drag.dx)),y=Math.max(10,Math.min(drag.o.height-flo.offsetHeight-10,e.clientY-drag.o.top-drag.dy));flo.style.left=x+'px';flo.style.top=y+'px'});
+flo.addEventListener('pointerup',()=>{if(!drag)return;const moved=drag.moved;drag=null;flo.classList.remove('drag');if(!moved&&flo.classList.contains('mini'))flo.classList.remove('mini');snap()});
+function snap(){requestAnimationFrame(()=>{const w=other.clientWidth,fw=flo.classList.contains('mini')?56:236,x=parseFloat(flo.style.left||12);flo.style.left=(x+fw/2<w/2?8:w-fw-8)+'px'})}
+function doneCard(d){if(!other.classList.contains('on'))return;const c=document.createElement('div');c.className='done-card glass2';
+  c.innerHTML=`${iconHTML(d)}<div class="grow"><span class="c-ok" style="font-size:11px">اكتمل التحميل</span><b>${esc(d.name)}</b></div><button class="btn p" type="button" style="padding:6px 10px">فتح</button><button class="act" type="button" aria-label="إغلاق">✕</button><span class="tline"></span>`;
+  other.appendChild(c);const kill=()=>{c.classList.add('leave');setTimeout(()=>c.remove(),300)};$$('button',c).forEach(b=>b.onclick=kill);setTimeout(kill,5000)}
+
+/* ---------- live tick ---------- */
+let last=performance.now();
+function tick(){const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
+  D.forEach(d=>{if(d.state==='run'){d.speed=d.base*(.8+Math.random()*.4);d.up=d.torrent?d.upBase*(.6+Math.random()*.8):0;d.done+=d.speed*dt;
+      if(d.torrent){d.ratio+=d.up*dt/d.size;if(Math.random()<.1)d.peers=Math.max(3,d.peers+(Math.random()<.5?-1:1))}
+      if(d.done>=d.size){d.done=d.size;d.speed=0;d.state=d.torrent?'seed':'ok';if(!d.torrent)d.up=0;const h=`<b>✓</b><span>اكتمل: ${esc(d.name)}</span>`;toast($('#ph-toasts'),h);toast($('#pc-toasts'),h);doneCard(d)}}
+    else if(d.state==='seed'){d.up=d.upBase*(.6+Math.random()*.8);d.ratio+=d.up*dt/d.size}});
+  paintAll()}
+setView('compact');cats();side();drawMenu();paintAll();
+requestAnimationFrame(()=>movePill($('#ph-nav button')));
+setInterval(tick,450);
+})();
+</script>
+
+</body>
+</html>
