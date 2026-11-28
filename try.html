@@ -12,6 +12,16 @@
 html.embed .site-head{display:none!important}
 html.embed .wrap{padding-top:18px!important;max-width:1440px}
 html.embed body{background:transparent}
+html.embed .cap{display:none}
+html.embed .controls{display:none}        /* the home page drives the demo, so hide its own settings strip */
+html.embed .site-head{display:none!important}
+html.embed .wrap{gap:12px}
+html.embed .stage{align-items:flex-start}
+@media (max-width:860px){
+  html.embed .stage > div:nth-child(2){display:none}
+  html.embed .stage{justify-content:center}
+  html.embed .phone{transform:scale(var(--phoneScale,1));transform-origin:top center;margin-bottom:calc((1 - var(--phoneScale,1)) * -700px)}
+}
 
 /* Layout: page column; control strip; live phone (with a floating-window mode) and live PC window share one list of downloads. */
 :root{
@@ -708,6 +718,23 @@ function tick(){const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=
     else if(d.state==='seed'){d.up=d.upBase*(.6+Math.random()*.8);d.ratio+=d.up*dt/d.size}});
   paintAll()}
 setView('compact');cats();side();drawMenu();paintAll();
+
+/* ---------- shown inside the home page: fit the phone on mobile, and react to the feature buttons ---------- */
+const EMBED=location.search.indexOf('embed')>=0;
+function fitPhone(){if(!EMBED)return;const vw=document.documentElement.clientWidth;const sc=vw<860?Math.max(.72,Math.min(1,(vw-18)/360)):1;document.documentElement.style.setProperty('--phoneScale',sc)}
+addEventListener('resize',fitPhone);fitPhone();
+function demoDo(a){
+  const setFloat=on=>{$('#other').classList.toggle('on',on);$$('#c-where button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.v==='out')===on)));paintFloat()};
+  closeLayer(phLayer);
+  if(a==='float'){setFloat(true);return}
+  setFloat(false);
+  if(a==='grid')setView('grid');
+  else if(a==='compact')setView('compact');
+  else if(a==='add')openAdd(phLayer,false);
+  else if(a==='torrent'){const t=D.find(d=>d.torrent);if(t)openDetail(t)}
+  else if(a==='details'){const d=D.find(x=>!x.torrent&&x.state==='run')||D[0];if(d)openDetail(d)}
+}
+addEventListener('message',e=>{const a=e.data&&e.data.barqDemo;if(a)try{demoDo(a)}catch(_){}});
 requestAnimationFrame(()=>movePill($('#ph-nav button')));
 setInterval(tick,450);
 })();

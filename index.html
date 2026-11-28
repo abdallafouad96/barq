@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=1128">
+<link rel="stylesheet" href="assets/css/style.css?v=1129">
 </head>
 <body>
 <div class="bg-fx" aria-hidden="true"></div>
@@ -112,14 +112,18 @@
       <div class="center rv">
         <span class="eyebrow" data-i="try.eyebrow">Try it here</span>
         <h2 data-i="try.h2">Barq, live on this page</h2>
-        <p class="sub" data-i="try.sub">A phone and a PC sharing the same downloads. Add a link, pause and resume, switch the view, open a torrent, and see the floating window over another app.</p>
+        <p class="sub" data-i="try.sub">Tap a feature and watch the phone do it. A real, running demo — add a link, switch the view, open a torrent, see the floating window.</p>
       </div>
-      <div class="try-frame rv"><iframe src="try.html?embed" title="Barq live demo" loading="lazy"></iframe></div>
-      <div class="try-mobile glasscard rv">
-        <b data-i="try.m.h">The live demo needs a wider screen</b>
-        <p data-i="try.m.p">Open it in full screen, or try it on a computer.</p>
-        <a class="btn btn-primary" href="try.html" data-i="try.m.btn">Open the live demo</a>
+      <div class="demo-tabs rv" id="demoTabs" role="tablist">
+        <button type="button" class="demo-tab" data-demo="compact" aria-pressed="true"><svg><use href="#i-dl"/></svg><span data-i="dt.downloads">Downloads</span></button>
+        <button type="button" class="demo-tab" data-demo="grid"><svg><use href="#i-video"/></svg><span data-i="dt.views">Views &amp; previews</span></button>
+        <button type="button" class="demo-tab" data-demo="add"><svg><use href="#i-bolt"/></svg><span data-i="dt.add">Add a download</span></button>
+        <button type="button" class="demo-tab" data-demo="details"><svg><use href="#i-sliders"/></svg><span data-i="dt.details">Connections</span></button>
+        <button type="button" class="demo-tab" data-demo="torrent"><svg><use href="#i-torrent"/></svg><span data-i="dt.torrent">Torrent</span></button>
+        <button type="button" class="demo-tab" data-demo="float"><svg><use href="#i-pip"/></svg><span data-i="dt.float">Floating window</span></button>
       </div>
+      <p class="demo-cap rv" id="demoCap">Your downloads with coloured states and categories.</p>
+      <div class="try-frame rv"><iframe id="demoFrame" src="try.html?embed&v=1129" title="Barq live demo" loading="lazy"></iframe></div>
       <p class="try-note" data-i="try.note">The demo runs in Arabic, like the app for most of our users. It is a page animation; the real apps look the same.</p>
     </div>
   </section>
@@ -276,7 +280,7 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=1128"></script>
+<script src="assets/js/main.js?v=1129"></script>
 <script>
 /* Android: the newest release on GitHub gives the version, the size and the checksum, so the page never goes stale. */
 fetch("https://api.github.com/repos/abdallafouad96/barq/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
@@ -292,6 +296,31 @@ fetch("https://api.github.com/repos/abdallafouad96/barq/releases/latest").then(f
   });
 }).catch(function () {});
 
+/* the live demo: tap a feature, drive the embedded phone to show it, and update the one-line caption */
+(function () {
+  var frame = document.getElementById("demoFrame"), cap = document.getElementById("demoCap");
+  if (!frame || !cap) return;
+  var CAP = {
+    compact: ["Your downloads, with coloured states and categories.", "تحميلاتك بحالات ملوّنة وفئات."],
+    grid: ["Grid view with a preview for every file.", "عرض شبكي بمعاينة لكل ملف."],
+    add: ["Paste one link or many, and start downloading.", "الصق رابط أو أكتر، وابدأ التحميل."],
+    details: ["Each connection downloads its own part of the file.", "كل اتصال بيحمّل جزءه من الملف."],
+    torrent: ["Pick the files, watch peers and seeds — like uTorrent.", "اختار الملفات وشوف الأقران والبذور، زي uTorrent."],
+    float: ["A floating window over any other app.", "نافذة عائمة فوق أي تطبيق تاني."]
+  };
+  var active = "compact";
+  function paint() { var ar = document.documentElement.lang === "ar"; cap.textContent = (CAP[active] || CAP.compact)[ar ? 1 : 0]; }
+  function send(a) { try { frame.contentWindow.postMessage({ barqDemo: a }, "*"); } catch (e) {} }
+  document.querySelectorAll(".demo-tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      active = b.dataset.demo;
+      document.querySelectorAll(".demo-tab").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      send(active); paint();
+    });
+  });
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setTimeout(paint, 0); }); });
+  paint();
+})();
 </script>
 </body>
 </html>

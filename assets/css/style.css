@@ -514,9 +514,18 @@ html[dir="rtl"] .link-wire { transform: scaleX(-1); } html[dir="rtl"] .link-wire
 
 .try-frame { margin-top: 30px; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); background: #060a14;
   width: min(1460px, 100vw - 40px); margin-inline-start: calc(50% - min(730px, 50vw - 20px)); }
-.try-frame iframe { display: block; width: 100%; height: 1010px; border: 0; }
-@media (max-width: 1440px) { .try-frame iframe { height: 1660px; } }   /* the phone and the PC stack */
-.try-mobile { display: none; margin-top: 26px; padding: 22px; text-align: center; }
-.try-mobile p { color: var(--mute); margin: 8px 0 16px; }
-@media (max-width: 900px) { .try-frame { display: none; } .try-mobile { display: block; } }
+.try-frame iframe { display: block; width: 100%; height: 1040px; border: 0; }
+@media (max-width: 1460px) { .try-frame iframe { height: 1500px; } }   /* the phone and the PC stack */
+@media (max-width: 860px)  { .try-frame { width: 100%; margin-inline-start: 0; } .try-frame iframe { height: 760px; } }  /* phone only */
 .try-note { color: var(--mute); font-size: 14px; margin-top: 10px; text-align: center; }
+
+/* the live-demo feature buttons */
+.demo-tabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 26px; }
+@media (max-width: 680px) { .demo-tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; -webkit-overflow-scrolling: touch; scrollbar-width: none; } .demo-tabs::-webkit-scrollbar { display: none; } }
+.demo-tab { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; flex: none; padding: 9px 15px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 14.5px; font-weight: 500; cursor: pointer; transition: border-color .2s, background .2s; }
+.demo-tab svg { width: 17px; height: 17px; color: var(--accent); }
+.demo-tab:hover { border-color: rgba(120,170,255,.5); }
+.demo-tab[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.demo-tab[aria-pressed="true"] svg { color: #fff; }
+.demo-cap { text-align: center; color: var(--mute); margin: 14px 0 2px; font-size: 15px; min-height: 22px; }
