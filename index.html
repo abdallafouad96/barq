@@ -3,326 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barq — the fast download manager for Android and Windows</title>
-<meta name="description" content="Barq is a download manager for Android and Windows: fast multi-connection downloads, video from any site in the quality you pick, a browser that finds files, an ad blocker and floating windows. English and Arabic.">
+<title>Barq — download manager for Android and Windows</title>
+<meta name="description" content="Barq downloads videos from any app, files over many connections, and torrents, on your phone and your PC. Link them and send files between them with Barq Drop. Free, no ads, no account.">
+<meta property="og:title" content="Barq — download from anywhere">
+<meta property="og:description" content="One download manager for your phone and your PC. Free, no ads, no account.">
+<meta property="og:image" content="https://abdallafouad96.github.io/barq/assets/v2/video/any-en.jpg">
 <meta name="theme-color" content="#050a18">
-<meta property="og:title" content="Barq — Download anything at lightning speed">
-<meta property="og:description" content="A fast, beautiful download manager for Android and Windows. English and Arabic.">
-<meta property="og:image" content="assets/img/logo.png">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=1129">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2/site.css?v=2">
+<script>
+  // the language before the page paints: saved choice, else the browser's
+  (function () { var l = null; try { l = localStorage.getItem("barq-lang"); } catch (e) {}
+    if (!l) l = /^ar/i.test(navigator.language || "") ? "ar" : "en";
+    if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } })();
+</script>
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="12" width="7" height="5" rx="1.5" fill="currentColor"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-torrent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="20" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 7.5 10 10.5M17.5 7.5 14 10.5M12 15v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z" fill="currentColor"/></symbol>
-    <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </defs>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-torrent" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5 11 16M15.5 7.5 13 16M9 6h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></symbol>
+  <symbol id="i-resume" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/><path d="M21 3 11 13M15 3h6v6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Barq"><img src="assets/img/logo.png" alt="" width="36" height="36"><span>Barq</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="index.html#try" data-i="nav.try">Try it</a>
-      <a href="index.html#why" data-i="nav.why">Why Barq</a>
-      <a href="index.html#showcase" data-i="nav.showcase">Android</a>
-      <a href="index.html#download" data-i="nav.download">Download</a>
-      <a href="windows.html" data-i="nav.windows">Windows</a>
-      <a href="index.html#faq" data-i="nav.faq">FAQ</a>
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <nav class="links">
+      <a href="#phone" data-i="nav.phone">Phone</a>
+      <a href="#windows" data-i="nav.win">Windows</a>
+      <a href="#together" data-i="nav.together">Phone + PC</a>
+      <a href="#screens" data-i="nav.screens">Screenshots</a>
+      <a href="#faq" data-i="nav.faq">FAQ</a>
     </nav>
-    <span class="spacer"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
-    </div>
-    <a class="btn btn-primary btn-sm" href="#download" data-i="nav.download">Download</a>
+    <span class="grow"></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
+    <a class="btn btn-primary" href="#download" style="padding:9px 16px;font-size:15px"><svg><use href="#i-dl"/></svg><span data-i="nav.dl">Download</span></a>
   </div>
 </header>
 
 <main id="top">
-  <!-- hero -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="rv">
-        <span class="pill"><i></i><span data-i="hero.pill">One Barq · Android 10+ and Windows 10/11</span></span>
-        <h1><span data-i="hero.h1a">Download anything.</span><br><span class="grad" data-i="hero.h1b">At lightning speed.</span></h1>
-        <p class="lead" data-i="hero.lead">Paste a link from YouTube, Facebook, TikTok, Instagram or X and pick the quality in a second. Files download over many connections at once, ads on film sites are blocked, and torrents, a browser and a floating window are all inside. Free, no ads, no account.</p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#download"><svg><use href="#i-dl"/></svg><span data-i="hero.dl">Android (APK)</span></a>
-          <a class="btn btn-primary" href="windows.html"><svg><use href="#i-win"/></svg><span data-i="hero.win">Windows</span></a>
-          <a class="btn btn-ghost" href="#why" data-i="hero.more">Explore features</a>
-        </div>
-        <div class="chips">
-          <span><svg><use href="#i-check"/></svg><span data-i="chip.1">Free, no ads, no account</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i="chip.2">English and Arabic</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i="chip.3">Ad blocker on phone and PC</span></span>
-          <span><svg><use href="#i-check"/></svg><span data-i="chip.4">Updates itself</span></span>
-        </div>
+<!-- 1. the idea -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="hero.eye">Free download manager · Android and Windows</div>
+      <h1 data-i="hero.h">Download from anywhere. On your phone and your PC.</h1>
+      <p class="lead" data-i="hero.p">Share a video from any app and Barq downloads it in the background. Big files download over many connections, torrents too. And your phone and PC work as one: send links and files between them with Barq Drop.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#download"><svg><use href="#i-android"/></svg><span class="two"><span data-i="hero.and">Barq for Android</span><small data-i="hero.and.s">Android 10 and newer</small></span></a>
+        <a class="btn btn-ghost" href="#download"><svg><use href="#i-win"/></svg><span class="two"><span data-i="hero.win">Barq for Windows</span><small data-i="hero.win.s">Windows 10 and 11</small></span></a>
       </div>
-      <div class="hero-art rv">
-        <div class="duo">
-          <div class="pc">
-            <div class="pc-bar"><i></i><i></i><i></i><span>Barq for Windows</span></div>
-            <div class="pc-screen" id="pcScreen">
-              <img src="assets/img/win-compact-dark.webp" alt="Barq for Windows" width="1000" height="700">
-              <img src="assets/img/win-classic-light-main.webp" alt="Barq for Windows, Classic look" width="1166" height="593" loading="lazy">
-              <img src="assets/img/win-barq-light-main.webp" alt="Barq for Windows, light mode" width="1366" height="793" loading="lazy">
-            </div>
-            <span class="dev-tag"><svg><use href="#i-win"/></svg>Windows</span>
-          </div>
-          <div class="phone"><div class="screen" id="heroScreen">
-            <img src="assets/img/downloads.webp" alt="Barq downloads screen" width="720" height="1514">
-            <img src="assets/img/video.webp" alt="Barq video quality window" width="720" height="1514" loading="lazy">
-            <img src="assets/img/smart.webp" alt="Barq download settings" width="720" height="1514" loading="lazy">
-          </div><span class="dev-tag"><svg><use href="#i-dl"/></svg>Android</span></div>
-        </div>
-        <div class="float-card fc1"><b dir="ltr">12.4 MB/s</b><span data-i="fc.speed">Download speed</span></div>
-        <div class="float-card fc2"><b dir="ltr">32×</b><span data-i="fc.conn">connections per file</span></div>
-        <div class="float-card fc4"><svg><use href="#i-shield"/></svg><span><b class="sh-n" dir="ltr">1,284</b><span data-i="fc.shield">ads blocked by Barq Shield</span></span></div>
-        <div class="float-card fc3"><img src="assets/img/capsule.webp" alt="Barq floating download window" width="900" height="185" loading="lazy"></div>
+      <ul class="ticks">
+        <li data-i="t1">Free</li><li data-i="t2">No ads</li><li data-i="t3">No account</li><li data-i="t4">English and Arabic</li>
+      </ul>
+    </div>
+    <div class="vid"><video data-v="any" autoplay muted loop playsinline preload="metadata" poster="assets/v2/video/any-en.jpg"></video></div>
+  </div>
+</section>
+
+<!-- 2. phone -->
+<section class="block" id="phone">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>1</b><span data-i="ph.num">Barq for Android</span></div>
+      <h2 data-i="ph.h">Every download your phone needs, in one app</h2>
+      <p data-i="ph.p">A video downloader, a download manager, torrents and a browser without ads. Each part made to be fast.</p>
+    </div>
+
+    <div class="split">
+      <div class="pair2">
+        <img src="assets/v2/shots/share_yt_sheet.webp" alt="" loading="lazy" width="540" height="1120">
+        <img src="assets/v2/shots/share_yt_bubble.webp" alt="" loading="lazy" width="540" height="1120">
+      </div>
+      <div class="txt">
+        <h3 data-i="ph.any.h">Download from any app, without opening Barq</h3>
+        <p data-i="ph.any.p">Watching something on YouTube, TikTok, Facebook, Instagram or X? You do not copy links or switch apps.</p>
+        <ol class="steps">
+          <li><div><b data-i="ph.s1">Tap Share, then Barq</b><span data-i="ph.s1p">From any app that has a Share button.</span></div></li>
+          <li><div><b data-i="ph.s2">Pick the quality</b><span data-i="ph.s2p">Every quality with its real size, video or audio only, MP4 or MKV.</span></div></li>
+          <li><div><b data-i="ph.s3">Keep watching</b><span data-i="ph.s3p">It downloads in the background; a small bubble shows the progress.</span></div></li>
+        </ol>
       </div>
     </div>
-  </section>
 
-  <!-- why Barq -->
-  <!-- live demo of both apps -->
-  <section id="try">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="try.eyebrow">Try it here</span>
-        <h2 data-i="try.h2">Barq, live on this page</h2>
-        <p class="sub" data-i="try.sub">Tap a feature and watch the phone do it. A real, running demo — add a link, switch the view, open a torrent, see the floating window.</p>
-      </div>
-      <div class="demo-tabs rv" id="demoTabs" role="tablist">
-        <button type="button" class="demo-tab" data-demo="compact" aria-pressed="true"><svg><use href="#i-dl"/></svg><span data-i="dt.downloads">Downloads</span></button>
-        <button type="button" class="demo-tab" data-demo="grid"><svg><use href="#i-video"/></svg><span data-i="dt.views">Views &amp; previews</span></button>
-        <button type="button" class="demo-tab" data-demo="add"><svg><use href="#i-bolt"/></svg><span data-i="dt.add">Add a download</span></button>
-        <button type="button" class="demo-tab" data-demo="details"><svg><use href="#i-sliders"/></svg><span data-i="dt.details">Connections</span></button>
-        <button type="button" class="demo-tab" data-demo="torrent"><svg><use href="#i-torrent"/></svg><span data-i="dt.torrent">Torrent</span></button>
-        <button type="button" class="demo-tab" data-demo="float"><svg><use href="#i-pip"/></svg><span data-i="dt.float">Floating window</span></button>
-      </div>
-      <p class="demo-cap rv" id="demoCap">Your downloads with coloured states and categories.</p>
-      <div class="try-frame rv"><iframe id="demoFrame" src="try.html?embed&v=1129" title="Barq live demo" loading="lazy"></iframe></div>
-      <p class="try-note" data-i="try.note">The demo runs in Arabic, like the app for most of our users. It is a page animation; the real apps look the same.</p>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h4 data-i="c1.h">Many connections per file</h4><p data-i="c1.p">Each file is split into parts that download together, and goes on by itself after the internet drops.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-torrent"/></svg></div><h4 data-i="c2.h">Torrents in the same list</h4><p data-i="c2.p">Magnet links and .torrent files: pick the files you want, see peers and speed.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-shield"/></svg></div><h4 data-i="c3.h">A browser without ads</h4><p data-i="c3.p">Ads, pop-ups and fake play buttons blocked, Arabic sites too. A download button shows up when a video plays.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-pip"/></svg></div><h4 data-i="c4.h">Floating window</h4><p data-i="c4.p">Progress and controls over any app, shrinking to a bubble when you do not need them.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-clock"/></svg></div><h4 data-i="c5.h">Schedule and Wi-Fi only</h4><p data-i="c5.p">Start downloads at a set time, or only on Wi-Fi to save your mobile data.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-grid"/></svg></div><h4 data-i="c6.h">Your files, sorted</h4><p data-i="c6.p">Videos, music, archives and apps in their own folders, with previews and three views.</p></div>
     </div>
-  </section>
 
-  <!-- the mix: what each part brings -->
-  <section id="mix">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="mix.eyebrow">One app instead of five</span>
-        <h2 data-i="mix.h2">IDM, uTorrent and Brave. In one free app.</h2>
-        <p class="sub" data-i="mix.sub">The best idea of each, on your phone and your PC, working together.</p>
+    <div class="strip">
+      <figure><img src="assets/v2/shots/p_list_clean.webp" alt="" loading="lazy" width="540" height="1120"><figcaption data-i="st1">Your downloads</figcaption></figure>
+      <figure><img src="assets/v2/shots/p_view2.webp" alt="" loading="lazy" width="540" height="1120"><figcaption data-i="st2">Grid view with previews</figcaption></figure>
+      <figure><img src="assets/v2/shots/p_torrent_sheet.webp" alt="" loading="lazy" width="540" height="1120"><figcaption data-i="st3">Torrents</figcaption></figure>
+      <figure><img src="assets/v2/shots/p_browser_start.webp" alt="" loading="lazy" width="540" height="1120"><figcaption data-i="st4">Browser</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 3. windows -->
+<section class="block alt" id="windows">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>2</b><span data-i="w.num">Barq for Windows</span></div>
+      <h2 data-i="w.h">The same speed on your PC</h2>
+      <p data-i="w.p">A full download manager for Windows 10 and 11, with a browser extension that hands it your downloads.</p>
+    </div>
+    <div class="split rev">
+      <div class="pcpair">
+        <img class="pcshot" src="assets/v2/shots/pc_main.webp" alt="" loading="lazy" width="1325" height="775">
+        <img class="over" src="assets/v2/shots/pc_win2.webp" alt="" loading="lazy" width="740" height="419">
       </div>
-      <div class="feat-grid">
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-bolt"/></svg></span><span class="from" data-i="mx1.f">Like IDM</span><h3 data-i="mx1.h">Many connections per file</h3><p data-i="mx1.p">Each file splits into parts that download together, and resume after a drop.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-clock"/></svg></span><span class="from" data-i="mx2.f">Like IDM</span><h3 data-i="mx2.h">Categories, queues, scheduler</h3><p data-i="mx2.p">Files sort themselves by type, and queues start at the time you choose.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-torrent"/></svg></span><span class="from" data-i="mx3.f">Like uTorrent</span><h3 data-i="mx3.h">Torrents in the same list</h3><p data-i="mx3.p">Magnet links and .torrent files: pick the files, see peers and speed, keep seeding.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="from" data-i="mx4.f">Like Brave</span><h3 data-i="mx4.h">A browser without ads</h3><p data-i="mx4.p">Ads, trackers, pop-ups and fake play buttons are blocked, Arabic sites included.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-video"/></svg></span><span class="from" data-i="mx5.f">Video</span><h3 data-i="mx5.h">Any video, any quality</h3><p data-i="mx5.p">YouTube, Facebook, TikTok, Instagram, X: every quality with its size in about a second.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-link"/></svg></span><span class="from" data-i="mx6.f">Phone + PC</span><h3 data-i="mx6.h">Your phone and PC as one</h3><p data-i="mx6.p">Send links and files both ways, follow and control the PC's downloads from anywhere.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-pip"/></svg></span><span class="from" data-i="mx7.f">Android</span><h3 data-i="mx7.h">Floating windows</h3><p data-i="mx7.p">Progress and controls over any app, shrinking to a bubble when you do not need them.</p></div>
-        <div class="feat glasscard rv"><span class="ic"><svg><use href="#i-sliders"/></svg></span><span class="from" data-i="mx8.f">Your style</span><h3 data-i="mx8.h">Glass, colours, three views</h3><p data-i="mx8.p">Compact, detailed or grid with previews, your accent colour, and Arabic or English.</p></div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="w.f1">Catches your browser's downloads</b><span data-i="w.f1p">With the Barq extension, a download you start in the browser goes to Barq.</span></div></li>
+          <li><div><b data-i="w.f2">Many connections, resume, queues</b><span data-i="w.f2p">Categories by type, a scheduler, and queues that start when you choose.</span></div></li>
+          <li><div><b data-i="w.f3">Videos and torrents</b><span data-i="w.f3p">Video pages, playlists and magnet links, all in the same list.</span></div></li>
+          <li><div><b data-i="w.f4">Sends to your phone</b><span data-i="w.f4p">"Send to phone" on any finished download. More in the next part.</span></div></li>
+        </ol>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="why">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="why.eyebrow">Why Barq</span>
-        <h2 data-i="why.h2">One app instead of five</h2>
-        <p class="sub" data-i="why.sub">Most people keep a video downloader, a download manager, a torrent app, an ad blocker and a browser. Barq is all of them, and each part is built to be the fastest of its kind.</p>
-      </div>
-      <div class="why">
-        <article class="why-card rv"><div class="why-n" dir="ltr">&lt;1s</div><h3 data-i="wy1.h">Videos without the wait</h3><p data-i="wy1.p">Share a link from YouTube, Facebook, TikTok, Instagram or X: the qualities and sizes show up in about a second, and the download starts at once. Open a video page in the Barq browser and it is ready before you tap.</p></article>
-        <article class="why-card rv"><div class="why-n" dir="ltr">32×</div><h3 data-i="wy2.h">Download-manager speed</h3><p data-i="wy2.p">Every file is split into parts that download together. When a part finishes early, its connection takes half of the slowest one, so the last seconds are as fast as the first. Lost the internet? It continues by itself.</p></article>
-        <article class="why-card rv"><div class="why-n" dir="ltr">10</div><h3 data-i="wy3.h">Ads that stay away</h3><p data-i="wy3.p">Ten filter lists, made for Arabic sites too. Pop-ups, fake "play" buttons and redirects on film and series sites are stopped, even ad networks that change their name every few days, while the video player keeps working.</p></article>
-        <article class="why-card rv"><div class="why-n">✓</div><h3 data-i="wy4.h">Free, and it stays free</h3><p data-i="wy4.p">No ads inside the app, no account, no paid version that hides features. Barq checks for new versions and installs them by itself.</p></article>
-      </div>
-
-      <div class="cmp rv">
-        <table>
-          <thead><tr><th></th><th class="me">Barq</th><th data-i="cmp.other">A usual download app</th></tr></thead>
-          <tbody>
-            <tr><td data-i="cmp.r1">Video from YouTube, Facebook, TikTok, Instagram, X</td><td class="me">✓</td><td>½</td></tr>
-            <tr><td data-i="cmp.r2">Qualities ready in about a second</td><td class="me">✓</td><td>✗</td></tr>
-            <tr><td data-i="cmp.r3">Many connections per file, parts rebalanced live</td><td class="me">✓</td><td>½</td></tr>
-            <tr><td data-i="cmp.r4">Torrents and magnet links</td><td class="me">✓</td><td>✗</td></tr>
-            <tr><td data-i="cmp.r5">Browser with an ad blocker for Arabic sites</td><td class="me">✓</td><td>✗</td></tr>
-            <tr><td data-i="cmp.r6">Floating window over any app</td><td class="me">✓</td><td>✗</td></tr>
-            <tr><td data-i="cmp.r7">Send links to your PC and back</td><td class="me">✓</td><td>✗</td></tr>
-            <tr><td data-i="cmp.r8">No ads, no account</td><td class="me">✓</td><td>✗</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="more rv">
-        <span data-i="more.1">Torrents and magnet links</span><span data-i="more.2">Floating window</span><span data-i="more.3">Schedule and Wi-Fi only</span>
-        <span data-i="more.4">Batch download [1-50]</span><span data-i="more.5">File check (SHA-256)</span><span data-i="more.6">Download again</span>
-        <span data-i="more.7">Your own colours</span><span data-i="more.8">Phone ↔ PC</span><span data-i="more.9">English and Arabic</span>
-      </div>
-      <div class="center rv" style="margin-top:28px"><a class="btn btn-primary" href="#download"><svg><use href="#i-dl"/></svg><span data-i="why.cta">Get Barq free</span></a></div>
+<!-- 4. together -->
+<section class="block" id="together">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>3</b><span data-i="tg.num">Phone + PC</span></div>
+      <h2 data-i="tg.h">Your phone and your PC, working as one</h2>
+      <p data-i="tg.p">Link Barq on your phone with Barq on your PC once. Then the phone controls the PC's downloads, and files move between them with Barq Drop.</p>
     </div>
-  </section>
 
-  <!-- showcase -->
-  <section id="showcase">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="sh.eyebrow">Inside the app</span>
-        <h2 data-i="sh.h2">Real screenshots from Barq</h2>
-        <p class="sub" data-i="sh.sub">Every image here was captured from the app itself on a real phone.</p>
-      </div>
-      <div class="show rv">
-        <div class="tabs" role="tablist">
-          <button class="tab" role="tab" aria-selected="true"><h3><em>1</em><span data-i="t1.h">Your downloads at a glance</span></h3><p data-i="t1.p">Active downloads, live speed and blocked ads on top. Below, every file with a coloured state: completed, paused, failed or downloading.</p></button>
-          <button class="tab" role="tab" aria-selected="false"><h3><em>2</em><span data-i="t2.h">Every quality in one window</span></h3><p data-i="t2.p">Share a video link to Barq and a compact window lists every quality with its size, from 144p to 4K. Pick MP4 or MKV, or audio only.</p></button>
-          <button class="tab" role="tab" aria-selected="false"><h3><em>3</em><span data-i="t6.h">Torrents, like uTorrent</span></h3><p data-i="t6.p">Open a magnet link or a .torrent file, pick the files you want, and download in order if you want to play while it downloads.</p></button>
-          <button class="tab" role="tab" aria-selected="false"><h3><em>4</em><span data-i="t8.h">A browser with a start page</span></h3><p data-i="t8.p">Quick sites, your latest downloads and recent pages. The download button shows up only on pages with a playing video.</p></button>
-        </div>
-        <div class="phone-col"><div class="phone"><div class="screen" id="showScreen">
-          <img src="assets/img/downloads.webp" alt="Barq downloads screen with coloured filters" width="720" height="1560">
-          <img src="assets/img/video.webp" alt="Barq video quality window" width="720" height="1560" loading="lazy">
-          <img src="assets/img/torrent-sheet.webp" alt="Barq torrent file picker" width="720" height="1560" loading="lazy">
-          <img src="assets/img/browser-start.webp" alt="Barq browser start page" width="720" height="1560" loading="lazy">
-        </div></div></div>
+    <div class="duo">
+      <div class="card"><div class="ic"><svg><use href="#i-ext"/></svg></div><h3 data-i="tg.a.h">The link</h3><p data-i="tg.a.p">Your phone sees the PC's downloads and controls them: pause, resume, add links, copy finished files to the phone.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3 data-i="tg.b.h">Barq Drop</h3><p data-i="tg.b.p">Share any file from the phone to the PC, or send any download from the PC to the phone. No cable, no cloud account.</p></div>
+    </div>
+
+    <div class="split">
+      <div class="vid"><video data-v="link" muted loop playsinline preload="none" poster="assets/v2/video/link-en.jpg"></video></div>
+      <div class="txt">
+        <h3 data-i="tg.l.h">Link them once, in a few seconds</h3>
+        <ol class="steps">
+          <li><div><b data-i="tg.l1">On the PC: open "Phone"</b><span data-i="tg.l1p">The Phone button in Barq for Windows shows a code.</span></div></li>
+          <li><div><b data-i="tg.l2">On the phone: scan the code</b><span data-i="tg.l2p">With the phone's camera, then confirm in Barq.</span></div></li>
+          <li><div><b data-i="tg.l3">Done. Your PC is in your pocket</b><span data-i="tg.l3p">Open Devices in Barq on the phone to see and control the PC's downloads, or paste a link for the PC to download.</span></div></li>
+        </ol>
       </div>
     </div>
-  </section>
 
-  <!-- download -->
-  <section id="download" class="dl">
-    <div class="wrap">
-      <div class="box rv">
-        <img class="logo" src="assets/img/logo.png" alt="Barq icon" width="108" height="108">
-        <div>
-          <span class="eyebrow" data-i="dl.eyebrow">Download</span>
-          <h2 data-i="dl.h2">Get Barq now</h2>
-          <p class="sub" style="margin:0" data-i="dl.sub">A direct APK file for Android 10 and up. Once installed, Barq keeps itself up to date.</p>
-          <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="apkVer">—</span></span><span><span data-i="dl.size">Size</span> <span id="apkSize">—</span></span><span data-i="dl.req">Android 10+</span></div>
-        </div>
-        <a class="btn btn-primary" id="apkBtn" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq.apk"><svg><use href="#i-dl"/></svg><span data-i="dl.btn">Download APK</span></a>
-      </div>
-      <div class="install rv">
-        <div><b data-i="i1.h">1. Download the file</b><span data-i="i1.p">Tap the button and save the APK file.</span></div>
-        <div><b data-i="i2.h">2. Allow the install</b><span data-i="i2.p">If Android asks, allow installs from your browser or file manager.</span></div>
-        <div><b data-i="i3.h">3. Open Barq</b><span data-i="i3.p">It asks for its permissions once, then it is ready.</span></div>
-      </div>
-      <p class="note center rv" style="margin-top:18px"><span data-i="dl.old">Older phone (32-bit)?</span> <a id="apk32" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq_armeabi-v7a.apk" data-i="dl.old.a">Download this version instead</a></p>
-      <p class="note center rv" style="margin-top:8px"><span data-i="dl.sha">SHA-256</span>: <code id="apkSha">—</code></p>
-    </div>
-  </section>
-
-  <!-- Barq on the PC -->
-  <section id="pc" style="padding-top:0">
-    <div class="wrap">
-      <a class="pc-card rv" href="windows.html">
-        <img src="assets/img/win-barq-dark-main.webp" alt="Barq for Windows for Windows" width="1366" height="793" loading="lazy">
-        <div>
-          <span class="eyebrow" data-i="pc.eyebrow">Windows 10 / 11</span>
-          <h2 data-i="pc.h2">Barq on your PC too</h2>
-          <p class="sub" data-i="pc.p">The same speed and look on Windows, with a browser extension and the Barq Shield ad blocker. Send links from your phone to the PC and back.</p>
-          <span class="btn btn-ghost"><span data-i="pc.btn">See Barq for Windows</span> <span aria-hidden="true">→</span></span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- faq -->
-  <section id="faq">
-    <div class="wrap">
-      <div class="center rv"><span class="eyebrow" data-i="fq.eyebrow">FAQ</span><h2 data-i="fq.h2">Frequently asked questions</h2></div>
-      <div class="faq rv">
-        <details><summary><span data-i="q1">Is Barq free?</span></summary><p data-i="a1">Yes. No ads, no account and no paid version. If you like it, you can support it from Settings &gt; About.</p></details>
-        <details><summary><span data-i="q2">Which Android versions does it run on?</span></summary><p data-i="a2">Android 10 and newer.</p></details>
-        <details><summary><span data-i="q3">Why does it ask for permissions?</span></summary><p data-i="a3">Notifications show progress, display over other apps is for the floating window, photos and videos let it show previews, and the battery exemption lets long downloads finish. It asks once at the start, and you can change them in your phone's settings.</p></details>
-        <details><summary><span data-i="q4">Where are my files saved?</span></summary><p data-i="a4">In Download/Barq on your internal storage, sorted into folders by type (video, audio, images and so on). You can turn the sorting off in Settings.</p></details>
-        <details><summary><span data-i="q5">Can it download any video?</span></summary><p data-i="a5">Public videos from popular sites, yes. Content protected by DRM, or videos that need you to sign in, may not download.</p></details>
-        <details><summary><span data-i="q6">What does Barq know about me?</span></summary><p data-i="a6">Almost nothing. Once a day Barq sends an anonymous note so the number of users can be counted: a random id made on your device (not linked to you), the app version, your phone model, the Android version and the language. No name, no account, no links and no file names. Your downloads and your browsing never leave your device.</p></details>
+    <div class="split rev sub">
+      <div class="vid"><video data-v="drop" muted loop playsinline preload="none" poster="assets/v2/video/drop-en.jpg"></video></div>
+      <div class="txt">
+        <h3 data-i="tg.d.h">Barq Drop: files both ways</h3>
+        <ol class="steps">
+          <li><div><b data-i="tg.d1">Phone to PC: Share, then Barq Drop</b><span data-i="tg.d1p">Photos, videos, documents, several at once. Pause, resume or cancel from the notification.</span></div></li>
+          <li><div><b data-i="tg.d2">The PC tells you when it arrives</b><span data-i="tg.d2p">A window opens with Open and Open folder. Files are saved in Downloads\Barq Drop.</span></div></li>
+          <li><div><b data-i="tg.d3">PC to phone: "Send to phone"</b><span data-i="tg.d3p">On any finished download. It is saved on the phone in Download/Barq/Barq Drop.</span></div></li>
+        </ol>
       </div>
     </div>
-  </section>
+
+    <div class="facts">
+      <div class="fact"><b data-i="f1.h">Same Wi-Fi: fastest</b><span data-i="f1.p">At home, files go straight from the phone to the PC.</span></div>
+      <div class="fact"><b data-i="f2.h">Away: over the internet</b><span data-i="f2.p">On mobile data or another network, Barq connects them through its relay.</span></div>
+      <div class="fact"><b data-i="f3.h">Encrypted</b><span data-i="f3.p">Everything between them is encrypted with a key only your phone and PC have.</span></div>
+      <div class="fact"><b data-i="f4.h">Goes on after a drop</b><span data-i="f4.p">A broken or paused transfer continues where it stopped.</span></div>
+    </div>
+    <p class="need" data-i="tg.need">You need Barq on the phone and Barq on the PC, both up to date. Only a phone that scanned your PC's code can connect to it.</p>
+  </div>
+</section>
+
+<!-- 5. screenshots -->
+<section class="block alt" id="screens">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>4</b><span data-i="sc.num">Screenshots</span></div>
+      <h2 data-i="sc.h">Real screenshots</h2>
+      <p data-i="sc.p">Captured from the apps on a real phone and PC.</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="phone" data-i="sc.t1">Phone</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="pc" data-i="sc.t2">Windows</button>
+    </div>
+    <div class="gal phone" data-gal="phone">
+      <img src="assets/v2/shots/p_list_clean.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/p_view2.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/share_yt_sheet.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/share_yt_bubble.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/share_tt_sheet.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/p_torrent_sheet.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/p_browser_start.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/p_devices_paired.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/p_settings.webp" alt="" loading="lazy">
+    </div>
+    <div class="gal pc" data-gal="pc" hidden>
+      <img src="assets/v2/shots/pc_main.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/pc_win2.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/pc_drop_received.webp" alt="" loading="lazy">
+      <img src="assets/v2/shots/pc_phone.webp" alt="" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 6. download -->
+<section class="block" id="download">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>5</b><span data-i="dl.num">Download</span></div>
+      <h2 data-i="dl.h">Get Barq free</h2>
+      <p data-i="dl.p">Both apps update themselves when a new version is out.</p>
+    </div>
+    <div class="dl">
+      <div class="card">
+        <h3><svg><use href="#i-android"/></svg><span data-i="dl.a.h">Android</span></h3>
+        <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="aVer">—</span></span><span><span data-i="dl.size">Size</span> <span id="aSize">—</span></span><span data-i="dl.a.req">Android 10+</span></div>
+        <ol>
+          <li data-i="dl.a1">Download the APK file.</li>
+          <li data-i="dl.a2">If Android asks, allow installs from your browser.</li>
+          <li data-i="dl.a3">Open Barq. It asks for its permissions once.</li>
+        </ol>
+        <span class="grow"></span>
+        <a class="btn btn-primary" id="aBtn" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq.apk"><svg><use href="#i-dl"/></svg><span data-i="dl.a.btn">Download for Android</span></a>
+        <p class="small"><span data-i="dl.a.old">Older phone (32-bit)?</span> <a id="a32" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq_armeabi-v7a.apk" data-i="dl.a.old.l">Get this version</a></p>
+      </div>
+      <div class="card">
+        <h3><svg><use href="#i-win"/></svg><span data-i="dl.w.h">Windows</span></h3>
+        <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="wVer">—</span></span><span><span data-i="dl.size">Size</span> <span id="wSize">—</span></span><span data-i="dl.w.req">Windows 10 / 11, 64-bit</span></div>
+        <ol>
+          <li data-i="dl.w1">Download the installer and run it.</li>
+          <li data-i="dl.w2">Add the Barq extension to your browser when Barq offers it.</li>
+          <li data-i="dl.w3">Press "Phone" to link your phone.</li>
+        </ol>
+        <span class="grow"></span>
+        <a class="btn btn-primary" id="wBtn" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-dl"/></svg><span data-i="dl.w.btn">Download for Windows</span></a>
+        <p class="small"><a href="windows.html" data-i="dl.w.more">More about Barq for Windows</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. faq -->
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>6</b><span data-i="fq.num">Questions</span></div>
+      <h2 data-i="fq.h">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-i="q1">Is Barq free?</summary><p data-i="a1">Yes. No ads, no account and no paid version.</p></details>
+      <details><summary data-i="q2">Do I need the PC app to use Barq on my phone?</summary><p data-i="a2">No. Each app works on its own. Link them only if you want to control the PC from the phone and send files between them.</p></details>
+      <details><summary data-i="q3">Is the link between my phone and PC private?</summary><p data-i="a3">Yes. Only a phone that scanned your PC's code can connect, and everything between them is encrypted with a key made from that code. Over the internet, the relay passes encrypted data it cannot read.</p></details>
+      <details><summary data-i="q4">Does Barq Drop work when I am not at home?</summary><p data-i="a4">Yes, over the internet, as long as the PC is on and Barq is running. It is fastest when both are on the same Wi-Fi.</p></details>
+      <details><summary data-i="q5">Can it download any video?</summary><p data-i="a5">Public videos from popular sites, yes. Videos protected by DRM, or that need you to sign in, may not download.</p></details>
+      <details><summary data-i="q6">Where are my files saved?</summary><p data-i="a6">On the phone in Download/Barq, sorted into folders by type. On the PC in the folder you choose; files from the phone go to Downloads\Barq Drop.</p></details>
+      <details><summary data-i="q7">What does Barq know about me?</summary><p data-i="a7">Almost nothing. Once a day Barq sends an anonymous note so the number of users can be counted: a random id made on your device, the app version, the device model, the system version and the language. No name, no account, no links and no file names.</p></details>
+    </div>
+  </div>
+</section>
 </main>
-
-<a class="sticky-dl" href="#download"><svg><use href="#i-dl"/></svg><span data-i="sticky.dl">Get Barq free</span></a>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="32" height="32"><span>Barq</span></a>
-    <span data-i="ft.dev">Developed by Abdullah Fouad</span>
-    <span class="contacts">
-      <a href="https://www.facebook.com/Abdalla.MF2" rel="noopener">Facebook</a>
-      <a href="https://t.me/abdallafouad96" rel="noopener">Telegram</a>
-      <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a>
-    </span>
+    <a class="brand" href="#top"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <span data-i="ft.by">Developed by Abdullah Fouad</span>
+    <span class="grow"></span>
+    <a href="privacy.html" data-i="ft.privacy">Privacy</a>
+    <a href="https://www.facebook.com/Abdalla.MF2">Facebook</a>
+    <a href="https://t.me/abdallafouad96">Telegram</a>
+    <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=1129"></script>
-<script>
-/* Android: the newest release on GitHub gives the version, the size and the checksum, so the page never goes stale. */
-fetch("https://api.github.com/repos/abdallafouad96/barq/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-  if (!j || !j.assets) return;
-  var v = String(j.tag_name || "").replace(/^v/i, "");
-  if (v) document.getElementById("apkVer").textContent = v;
-  j.assets.forEach(function (a) {
-    if (a.name === "Barq.apk") {
-      document.getElementById("apkBtn").href = a.browser_download_url;
-      document.getElementById("apkSize").textContent = Math.round(a.size / 1048576) + " MB";
-      if (a.digest) document.getElementById("apkSha").textContent = String(a.digest).replace(/^sha256:/, "");
-    } else if (/armeabi/i.test(a.name)) document.getElementById("apk32").href = a.browser_download_url;
-  });
-}).catch(function () {});
-
-/* the live demo: tap a feature, drive the embedded phone to show it, and update the one-line caption */
-(function () {
-  var frame = document.getElementById("demoFrame"), cap = document.getElementById("demoCap");
-  if (!frame || !cap) return;
-  var CAP = {
-    compact: ["Your downloads, with coloured states and categories.", "تحميلاتك بحالات ملوّنة وفئات."],
-    grid: ["Grid view with a preview for every file.", "عرض شبكي بمعاينة لكل ملف."],
-    add: ["Paste one link or many, and start downloading.", "الصق رابط أو أكتر، وابدأ التحميل."],
-    details: ["Each connection downloads its own part of the file.", "كل اتصال بيحمّل جزءه من الملف."],
-    torrent: ["Pick the files, watch peers and seeds — like uTorrent.", "اختار الملفات وشوف الأقران والبذور، زي uTorrent."],
-    float: ["A floating window over any other app.", "نافذة عائمة فوق أي تطبيق تاني."]
-  };
-  var active = "compact";
-  function paint() { var ar = document.documentElement.lang === "ar"; cap.textContent = (CAP[active] || CAP.compact)[ar ? 1 : 0]; }
-  function send(a) { try { frame.contentWindow.postMessage({ barqDemo: a }, "*"); } catch (e) {} }
-  document.querySelectorAll(".demo-tab").forEach(function (b) {
-    b.addEventListener("click", function () {
-      active = b.dataset.demo;
-      document.querySelectorAll(".demo-tab").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-      send(active); paint();
-    });
-  });
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setTimeout(paint, 0); }); });
-  paint();
-})();
-</script>
+<div class="zoom" hidden><img alt=""></div>
+<script src="assets/v2/site.js?v=2"></script>
 </body>
 </html>
-
-
