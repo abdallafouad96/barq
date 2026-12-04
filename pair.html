@@ -11,14 +11,14 @@
   :root { --bg: #050a18; --panel: #0c1630; --line: #1a2850; --fg: #eaf0ff; --mute: #9aa8c8; --accent: #2f7bff; --accent2: #38bdf8; }
   * { box-sizing: border-box; }
   html { background: var(--bg); }
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: radial-gradient(circle at 50% 0%, #10204a, var(--bg) 60%); color: var(--fg);
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); color: var(--fg);
     font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Cairo", sans-serif; }
   .card { width: 100%; max-width: 440px; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 30px 24px; }
   img { width: 88px; height: 88px; border-radius: 22px; }
   h1 { font-size: 24px; margin: 16px 0 6px; }
   p { color: var(--mute); margin: 0 0 18px; }
   .btn { display: block; width: 100%; padding: 14px 18px; border-radius: 14px; border: 0; font: inherit; font-weight: 700; text-decoration: none; color: #fff; cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-top: 10px; }
+    background: var(--accent); margin-top: 10px; }
   .ghost { background: transparent; border: 1px solid var(--line); color: var(--fg); font-weight: 600; }
   .pc { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(47,123,255,.16); color: var(--accent2); font-weight: 700; margin-bottom: 14px; direction: ltr; }
   .bad { color: #f5707a; }
@@ -42,11 +42,11 @@
   var T = ar ? {
     h: "وصّل برق بالكمبيوتر", p: "افتح الصفحة دي على موبايلك الأندرويد ودوس الزرار. برق هيتوصل بـ Barq for Windows على الكمبيوتر.",
     open: "افتح في برق", get: "حمّل برق للأندرويد", s: "كود الربط بيفضل على موبايلك: هو بعد علامة # في العنوان، فمش بيتبعت للموقع ده.",
-    bad: "الرابط ده ناقص. افتح Barq for Windows على الكمبيوتر ← المهام ← توصيل الموبايل، وامسح الكود تاني.", pc: "الكمبيوتر: "
+    bad: "الرابط ده ناقص. افتح برق على الكمبيوتر، ودوس «الهاتف»، وامسح الكود تاني.", pc: "الكمبيوتر: "
   } : {
     h: "Connect Barq to your PC", p: "Open this page on your Android phone, then tap the button. Barq connects to Barq for Windows on the PC.",
     open: "Open in Barq", get: "Get Barq for Android", s: "The pairing code stays on your phone: it is after \"#\" in the address, so it is never sent to this website.",
-    bad: "This link is not complete. On the PC open Barq for Windows > Tasks > Connect a phone and scan the code again.", pc: "PC: "
+    bad: "This link is not complete. On the PC open Barq, press Phone, and scan the code again.", pc: "PC: "
   };
   if (ar) { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
   var $ = function (id) { return document.getElementById(id); };

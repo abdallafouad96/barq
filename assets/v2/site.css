@@ -153,8 +153,32 @@ footer a:hover { color: var(--fg); }
 .zoom[hidden] { display: none; }
 .zoom img { max-height: 92vh; border-radius: 14px; }
 
+/* windows page */
+html[lang="ar"] .only-en, html:not([lang="ar"]) .only-ar { display: none !important; }
+.links a[aria-current="page"] { color: var(--fg); background: var(--accent-soft); }
+.hero-pc .pcshot { width: 100%; }
+.shotcard { display: grid; place-items: center; }
+.shotcard img { border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.55); max-height: 560px; width: auto; }
+.stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.stores .btn { padding: 11px 18px; }
+.look-sw { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.look-sw button { border: 1px solid var(--line); background: var(--panel); padding: 8px 16px; border-radius: 99px; cursor: pointer; color: var(--mute); font-size: 15px; }
+.look-sw button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.lookimg { width: 100%; }
+.small-link { margin-top: 22px; font-size: 15px; }
+.small-link a { color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+/* before / after slider (Barq Shield) */
+.ba { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; box-shadow: 0 30px 80px rgba(0,0,0,.5); --x: 50%; }
+.ba img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+.ba-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3); pointer-events: none; }
+.ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; direction: ltr; }
+.ba-tag { position: absolute; top: 12px; padding: 3px 10px; border-radius: 99px; font-size: 13px; background: rgba(5,10,24,.8); color: #fff; pointer-events: none; }
+.ba-tag.t1 { left: 12px; } .ba-tag.t2 { right: 12px; }
+
 @media (max-width: 960px) {
   .links { display: none; }
+  .shotcard img { max-height: none; width: 100%; }
   .hero .wrap, .split, .duo, .dl { grid-template-columns: 1fr; }
   .split.rev { grid-template-columns: 1fr; }
   .split.rev > :first-child { order: 0; }

@@ -1,239 +1,320 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-ar-title="برق للويندوز — مدير تحميل سريع لكمبيوترك">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Barq for Windows for Windows — Barq</title>
-<meta name="description" content="Barq is a download manager for Android and Windows: fast multi-connection downloads, video from any site in the quality you pick, a browser that finds files, an ad blocker and floating windows. English and Arabic.">
+<title>Barq for Windows — a fast download manager for your PC</title>
+<meta name="description" content="Barq for Windows: many connections per file, videos in the quality you pick, torrents, a browser extension for Edge and Firefox with an ad blocker, and a link to your phone. Free, no ads, no account. English and Arabic.">
+<meta property="og:title" content="Barq for Windows">
+<meta property="og:description" content="A fast, free download manager for Windows 10 and 11, with a browser extension and a link to your phone.">
+<meta property="og:image" content="https://abdallafouad96.github.io/barq/assets/v2/shots/w_main_en.webp">
 <meta name="theme-color" content="#050a18">
-<meta property="og:title" content="Barq — Download anything at lightning speed">
-<meta property="og:description" content="A fast, beautiful download manager for Android and Windows. English and Arabic.">
-<meta property="og:image" content="assets/img/logo.png">
-<meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=0912">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2/site.css?v=3">
+<script>
+  (function () { var l = null; try { l = localStorage.getItem("barq-lang"); } catch (e) {}
+    if (!l) l = /^ar/i.test(navigator.language || "") ? "ar" : "en";
+    if (l === "ar") { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; } })();
+</script>
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="12" width="7" height="5" rx="1.5" fill="currentColor"/></symbol>
-    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a14 14 0 0 1 18 0M6 12.5a9.5 9.5 0 0 1 12 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-    <symbol id="i-torrent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="20" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.5 7.5 10 10.5M17.5 7.5 14 10.5M12 15v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3zM12 4.3 21 3v8.5h-9zM3 12.5h7.5v7L3 18.5zM12 12.5h9V21l-9-1.3z" fill="currentColor"/></symbol>
-    <symbol id="i-update" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  </defs>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-win" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M10 9h1M10 12h1M10 15h1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-resume" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.3 17a10 10 0 1 1 17.4 0"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
 </svg>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Barq"><img src="assets/img/logo.png" alt="" width="36" height="36"><span>Barq</span></a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="index.html#why" data-i="nav.why">Why Barq</a>
-      <a href="index.html#showcase" data-i="nav.showcase">Android</a>
-      <a href="index.html#download" data-i="nav.download">Download</a>
-      <a href="windows.html" data-i="nav.windows">Windows</a>
-      <a href="index.html#faq" data-i="nav.faq">FAQ</a>
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <nav class="links">
+      <a href="index.html#phone" data-i="nav.phone">Phone</a>
+      <a href="windows.html" aria-current="page" data-i="nav.win">Windows</a>
+      <a href="index.html#together" data-i="nav.together">Phone + PC</a>
+      <a href="#faq" data-i="nav.faq">FAQ</a>
     </nav>
-    <span class="spacer"></span>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-lang="ar" aria-pressed="false">عربي</button>
-    </div>
-    <a class="btn btn-primary btn-sm" href="#windl" data-i="nav.download">Download</a>
+    <span class="grow"></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
+    <a class="btn btn-primary" href="#get" style="padding:9px 16px;font-size:15px"><svg><use href="#i-dl"/></svg><span data-i="nav.dl">Download</span></a>
   </div>
 </header>
 
 <main id="top">
-  <section style="padding:28px 0 0"><div class="wrap"><a class="note" href="index.html" data-i="back.home">← Barq for Android</a></div></section>
-  <!-- windows -->
-  <section id="windows" class="dl">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="w.eyebrow">Barq for Windows</span>
-        <h2 data-i="w.h2">The same Barq on your PC</h2>
-        <p class="sub" data-i="w.sub">Barq for Windows brings the same look and the same speed to Windows, with a browser extension that takes your downloads.</p>
+<!-- the idea -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="wp.eye">Barq for Windows · Windows 10 and 11</div>
+      <h1 data-i="wp.h">A fast download manager for your PC</h1>
+      <p class="lead" data-i="wp.p">Big files over many connections, videos in the quality you pick, and torrents, all in one list. A browser extension hands Barq your downloads and blocks ads. And Barq on your phone can control it.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="wBtn" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-win"/></svg><span class="two"><span data-i="wp.btn">Download for Windows</span><small><span data-i="dl.ver">Version</span> <span id="wVer">—</span> · <span id="wSize" dir="ltr">—</span></small></span></a>
+        <a class="btn btn-ghost" id="wZip" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-zip"/></svg><span class="two"><span data-i="wp.zip">Portable copy</span><small data-i="wp.zip.s">A zip, no installing</small></span></a>
       </div>
-      <!-- real screenshots of the Windows app -->
-      <div class="wshow rv">
-        <div class="wtabs" role="tablist">
-          <button class="wtab" role="tab" aria-selected="true"><em>1</em><span data-i="wt1.h">Everything at a glance</span></button>
-          <button class="wtab" role="tab" aria-selected="false"><em>2</em><span data-i="wt2.h">Add a link</span></button>
-          <button class="wtab" role="tab" aria-selected="false"><em>3</em><span data-i="wt3.h">Live progress</span></button>
-          <button class="wtab" role="tab" aria-selected="false"><em>4</em><span data-i="wt4.h">Done in one click</span></button>
-          <button class="wtab" role="tab" aria-selected="false"><em>5</em><span data-i="wt5.h">Light mode</span></button>
-          <button class="wtab" role="tab" aria-selected="false"><em>6</em><span data-i="wt6.h">In Arabic</span></button>
-        </div>
-        <div class="wstage">
-          <img class="wbg" src="assets/img/win-barq-dark-main.webp" alt="" aria-hidden="true" width="1366" height="793" loading="lazy">
-          <img class="full" src="assets/img/win-barq-dark-main.webp" alt="Barq for Windows main window: tiles, filters and the download list" width="1366" height="793" loading="lazy">
-          <img class="dlg" src="assets/img/win-barq-dark-fileinfo.webp" alt="Barq for Windows Download File Info window" width="626" height="455" loading="lazy">
-          <img class="dlg" src="assets/img/win-barq-dark-progress.webp" alt="Barq for Windows progress window with connections" width="646" height="590" loading="lazy">
-          <img class="dlg" src="assets/img/win-barq-dark-complete.webp" alt="Barq for Windows download complete window" width="546" height="389" loading="lazy">
-          <img class="full" src="assets/img/win-barq-light-main.webp" alt="Barq for Windows in light mode" width="1366" height="793" loading="lazy">
-          <img class="full" src="assets/img/win-barq-ar-main.webp" alt="Barq for Windows in Arabic" width="1366" height="793" loading="lazy">
-        </div>
-        <div class="wcaps">
-          <p data-i="wt1.p">Live speed and active downloads on top, coloured filters with counts, and a search box that also takes a link: paste it and the download starts.</p>
-          <p data-i="wt2.p">Paste a link (or let the browser extension send it): Barq for Windows shows the name, the size and the category, and puts the file in the right folder.</p>
-          <p data-i="wt3.p">Every file is split into up to 32 parts that download together. You see each connection, the speed and the time left, and you can pause and resume at any time.</p>
-          <p data-i="wt4.p">When a download finishes, a small window lets you open the file or its folder straight away, or copy the link.</p>
-          <p data-i="wt5.p">Light and dark follow Windows by default, and the accent colour can follow Windows too or be your own.</p>
-          <p data-i="wt6.p">The whole program is in English and Arabic, and the layout flips to right-to-left on its own.</p>
-        </div>
-      </div>
-
-      <!-- two looks -->
-      <div class="looks rv">
-        <div class="looks-text">
-          <span class="eyebrow" data-i="lk.eyebrow">Two looks, one program</span>
-          <h3 data-i="lk.h">Barq or Classic: you choose</h3>
-          <p data-i="lk.p">Barq for Windows has two faces. <b>Barq</b> looks like the Android app: tiles, filters and cards. <b>Classic</b> is the well-known table with menus, a toolbar and a category tree. Downloads, queues and settings are the same in both.</p>
-          <div class="look-sw" role="group" aria-label="Look">
-            <button type="button" class="lookbtn" data-look="win-barq-dark-main" aria-pressed="true" data-i="lk.b1">Barq · dark</button>
-            <button type="button" class="lookbtn" data-look="win-barq-light-main" aria-pressed="false" data-i="lk.b2">Barq · light</button>
-            <button type="button" class="lookbtn" data-look="win-classic-light-main" aria-pressed="false" data-i="lk.b3">Classic · light</button>
-            <button type="button" class="lookbtn" data-look="win-classic-dark-main" aria-pressed="false" data-i="lk.b4">Classic · dark</button>
-          </div>
-          <ol class="look-steps">
-            <li data-i="lk.s1">Open Options (the gear at the top, or Tasks &gt; Options).</li>
-            <li data-i="lk.s2">Go to the Themes tab.</li>
-            <li data-i="lk.s3">Pick Barq or Classic, then light, dark or same as Windows.</li>
-            <li data-i="lk.s4">Press OK: Barq for Windows restarts in the new look, and running downloads carry on.</li>
-          </ol>
-        </div>
-        <div class="looks-art">
-          <div class="lookstage"><img id="lookImg" src="assets/img/win-barq-dark-main.webp" alt="Barq for Windows look" width="1366" height="793" loading="lazy"></div>
-          <img class="themes-shot" src="assets/img/win-barq-dark-themes.webp" alt="Barq for Windows Options, Themes tab: Barq or Classic" width="546" height="713" loading="lazy">
-        </div>
-      </div>
-
-      <!-- Barq Shield -->
-      <div class="shieldx rv" id="shield">
-        <div class="shx-text">
-          <span class="eyebrow" data-i="sx.eyebrow">Barq Shield</span>
-          <h3 data-i="sx.h">An ad blocker inside the extension</h3>
-          <p data-i="sx.p">The Barq for Windows extension for Chrome, Edge and Firefox comes with Barq Shield. It blocks ads, trackers and pop-ups on every site, and hides the empty boxes they leave behind.</p>
-          <ul class="shx-list">
-            <li data-i="sx.l1">9 well-known filter lists: EasyList, EasyList Arabic, uBlock filters, EasyPrivacy and more, about 18,000 rules.</li>
-            <li data-i="sx.l2">The lists update themselves once a day, and only the lists that changed are downloaded.</li>
-            <li data-i="sx.l3">Stops pop-up windows and invisible layers that open an ad wherever you click.</li>
-            <li data-i="sx.l4">"Block an element": click anything on a page to hide it, and it stays hidden.</li>
-            <li data-i="sx.l5">Pause it on one site, add your own filters, and skip YouTube ads (experimental).</li>
-          </ul>
-          <p class="shx-how" data-i="sx.how">To turn it on: click the Barq for Windows button in the browser toolbar, open the Shield tab and press the power button.</p>
-        </div>
-        <div class="shx-art">
-          <div class="ba" id="ba">
-            <img class="ba-after" src="assets/img/shield-after.webp" alt="The same page with Barq Shield on: no ads" width="1280" height="800" loading="lazy">
-            <div class="ba-before"><img src="assets/img/shield-before.webp" alt="A news page with ads, Barq Shield off" width="1280" height="800" loading="lazy"></div>
-            <span class="ba-tag t1" data-i="sx.off">Shield off</span><span class="ba-tag t2" data-i="sx.on">Shield on</span>
-            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare">
-            <i class="ba-line"></i>
-          </div>
-          <img class="shx-pop only-en" src="assets/img/shield-popup-en.webp" alt="Barq Shield in the extension popup: 10 blocked on this page" width="380" height="614" loading="lazy">
-          <img class="shx-pop only-ar" src="assets/img/shield-popup-ar.webp" alt="Barq Shield in the extension popup" width="380" height="633" loading="lazy">
-        </div>
-      </div>
-
-      <div class="wfeat rv">
-        <article class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3 data-i="w1.h">Many connections</h3><p data-i="w1.p">Files are split into parts that download together and resume after a cut or a restart.</p></article>
-        <article class="card"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3 data-i="w2.h">Browser extension</h3><p data-i="w2.p">For Chrome, Edge and Firefox: Barq for Windows takes the downloads, the videos and the magnet links of the page.</p></article>
-        <article class="card"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3 data-i="w5.h">Barq Shield</h3><p data-i="w5.p">Ads, trackers and pop-ups blocked in the browser with 9 filter lists that update themselves.</p></article>
-        <article class="card"><div class="ic"><svg><use href="#i-video"/></svg></div><h3 data-i="w3.h">Video and torrents</h3><p data-i="w3.p">Videos from popular sites in the quality you pick, magnet links and .torrent files.</p></article>
-        <article class="card"><div class="ic"><svg><use href="#i-clock"/></svg></div><h3 data-i="w6.h">Queues and scheduler</h3><p data-i="w6.p">Start downloads at night, limit the speed, and let Barq for Windows shut the PC down when it is done.</p></article>
-        <article class="card"><div class="ic"><svg><use href="#i-update"/></svg></div><h3 data-i="w4.h">Updates itself</h3><p data-i="w4.p">Barq for Windows checks for new versions once a day and installs them after you agree, checked with SHA-256.</p></article>
-      </div>
-      <div class="box rv" style="margin-top:26px">
-        <img class="logo" src="assets/img/logo.png" alt="Barq for Windows icon" width="108" height="108">
-        <div>
-          <span class="eyebrow" data-i="w.dl.eyebrow">Download for Windows</span>
-          <h2 id="windl" data-i="w.dl.h2">Get Barq for Windows</h2>
-          <p class="sub" style="margin:0" data-i="w.dl.sub">Installer or portable copy. Windows 10 and 11, 64-bit.</p>
-          <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="winVer">1.10.0</span></span><span><span data-i="dl.size">Size</span> <span id="winSize" dir="ltr">101 MB</span></span><span data-i="w.req">Windows 10 / 11</span></div>
-        </div>
-        <div class="wbtns">
-          <a class="btn btn-primary" id="winBtn" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-win"/></svg><span data-i="w.btn">Download for Windows</span></a>
-          <a class="btn btn-ghost" id="winZip" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest" data-i="w.zip">Portable (zip)</a>
-        </div>
-      </div>
-      <p class="note center rv" style="margin-top:18px"><a href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases" data-i="w.all">All versions and SHA-256 checksums</a></p>
+      <ul class="ticks">
+        <li data-i="t1">Free</li><li data-i="t2">No ads</li><li data-i="t3">No account</li><li data-i="t4">English and Arabic</li>
+      </ul>
     </div>
-  </section>
-
-  <!-- phone + PC -->
-  <section id="link" class="linksec">
-    <div class="wrap">
-      <div class="center rv">
-        <span class="eyebrow" data-i="lnk.eyebrow">Phone + PC</span>
-        <h2 data-i="lnk.h2">Your phone and your PC, one system</h2>
-        <p class="sub" data-i="lnk.sub">Pair once with a QR code. Links, files, notifications and settings move between the two, on any network.</p>
-      </div>
-      <div class="link-art rv">
-        <figure class="link-pc">
-          <img src="assets/img/win-phonelink.webp" alt="Barq for Windows, Tasks &gt; Connect a phone: the pairing QR code" width="586" height="491" loading="lazy">
-          <figcaption data-i="lnk.cap1">Barq for Windows: Tasks &gt; Connect a phone</figcaption>
-        </figure>
-        <div class="link-wire" aria-hidden="true"><i></i><i></i><i></i><span><svg><use href="#i-wifi"/></svg></span></div>
-        <figure class="link-phone">
-          <div class="phone"><div class="screen"><img class="only-en" src="assets/img/pclink-en.webp" alt="Barq, Settings &gt; PC link: the PC's downloads" width="540" height="1200" loading="lazy"><img class="only-ar" src="assets/img/pclink-ar.webp" alt="برق، الإعدادات ← ربط الكمبيوتر" width="540" height="1200" loading="lazy"></div></div>
-          <figcaption data-i="lnk.cap2">Barq: Settings &gt; PC link</figcaption>
-        </figure>
-      </div>
-      <div class="steps link-steps">
-        <div class="step rv"><h3 data-i="lnk.s1h">Pair with a QR code</h3><p data-i="lnk.s1p">On the PC: Tasks &gt; Connect a phone. On the phone: Devices, then scan the code. Once.</p></div>
-        <div class="step rv"><h3 data-i="lnk.s2h">Links and pages</h3><p data-i="lnk.s2p">Send a link from the phone to download on the PC, or right-click a link in the browser and send it to the phone. Open a page on the other device.</p></div>
-        <div class="step rv"><h3 data-i="lnk.s3h">Files both ways</h3><p data-i="lnk.s3p">Send files from the phone to the PC and back, resumable. A notification tells you when a PC download finishes.</p></div>
-      </div>
-      <p class="note center rv" data-i="lnk.safe">Encrypted end to end with the pairing code. Works over Wi-Fi or the internet, even on mobile data.</p>
+    <div class="pcpair hero-pc">
+      <img class="pcshot only-en" src="assets/v2/shots/w_main_en.webp" alt="Barq for Windows: the download list" width="1325" height="775">
+      <img class="pcshot only-ar" src="assets/v2/shots/w_main_ar.webp" alt="برق للويندوز: قائمة التحميلات" width="1325" height="775">
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- 1. extension -->
+<section class="block" id="extension">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>1</b><span data-i="wx.num">The browser extension</span></div>
+      <h2 data-i="wx.h">Your browser's downloads go to Barq</h2>
+      <p data-i="wx.p">Add the Barq extension to Edge or Firefox. Barq offers it when you install it, or get it from the store.</p>
+    </div>
+    <div class="split">
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="wx.s1">Files go to Barq on their own</b><span data-i="wx.s1p">A download you start in the browser opens in Barq, with many connections and resume.</span></div></li>
+          <li><div><b data-i="wx.s2">A Download button on videos</b><span data-i="wx.s2p">Play a video and press Download over it: video and sound, sound only, or another quality.</span></div></li>
+          <li><div><b data-i="wx.s3">Right-click any link</b><span data-i="wx.s3p">"Download with Barq", "Download all links", or "Download on phone" to send it to Barq on your phone.</span></div></li>
+          <li><div><b data-i="wx.s4">Barq Shield blocks ads</b><span data-i="wx.s4p">On by default. More about it below.</span></div></li>
+        </ol>
+        <div class="stores">
+          <a class="btn btn-ghost" href="https://microsoftedge.microsoft.com/addons/detail/kklnappgamiioihncjikjdeeagighbpo" rel="noopener"><span class="two"><span data-i="wx.edge">Get it for Edge</span><small>Microsoft Edge Add-ons</small></span></a>
+          <a class="btn btn-ghost" href="https://addons.mozilla.org/firefox/addon/barq-dm-integration/" rel="noopener"><span class="two"><span data-i="wx.ff">Get it for Firefox</span><small>Firefox Add-ons</small></span></a>
+        </div>
+        <p class="need" data-i="wx.tip">Edge adds the extension turned off. If Edge says a new extension was added, press "Turn on extension". Or open edge://extensions and switch Barq on.</p>
+      </div>
+      <div class="shotcard">
+        <img class="only-en" src="assets/v2/shots/w_info_en.webp" alt="The window that opens for a new download" width="700" height="523" loading="lazy">
+        <img class="only-ar" src="assets/v2/shots/w_info_ar.webp" alt="النافذة اللي بتفتح لأي تحميل جديد" width="700" height="474" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. video -->
+<section class="block alt" id="video">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>2</b><span data-i="wv.num">Videos</span></div>
+      <h2 data-i="wv.h">Any video, in the quality you want</h2>
+      <p data-i="wv.p">YouTube, TikTok, Facebook, Instagram, X and many more sites. Paste the link, or press Download in the browser.</p>
+    </div>
+    <div class="split rev">
+      <div class="shotcard">
+        <img class="only-en" src="assets/v2/shots/w_video_en.webp" alt="Barq's video window: every quality with its size" width="684" height="673" loading="lazy">
+        <img class="only-ar" src="assets/v2/shots/w_video_ar.webp" alt="نافذة الفيديو في برق: كل جودة وحجمها" width="684" height="673" loading="lazy">
+      </div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="wv.s1">Every quality with its size</b><span data-i="wv.s1p">Up to 4K when the site has it, in MP4 or MKV.</span></div></li>
+          <li><div><b data-i="wv.s2">Sound only</b><span data-i="wv.s2p">MP3, M4A, Opus or FLAC, in the quality you choose.</span></div></li>
+          <li><div><b data-i="wv.s3">Subtitles and playlists</b><span data-i="wv.s3p">Save the subtitles as a file or inside the video, and pick the videos of a playlist.</span></div></li>
+          <li><div><b data-i="wv.s4">Starts at once</b><span data-i="wv.s4p">Barq reads the video itself, so the choices show up in seconds.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. files -->
+<section class="block" id="files">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>3</b><span data-i="wf.num">Files</span></div>
+      <h2 data-i="wf.h">Big files, faster and safer</h2>
+      <p data-i="wf.p">Each file is split into parts that download together. If the internet drops or the PC restarts, Barq goes on from where it stopped.</p>
+    </div>
+    <div class="split">
+      <div class="shotcard"><img src="assets/v2/shots/w_progress_en.webp" alt="The progress window: percent, speed graph and connections" width="725" height="593" loading="lazy"></div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="wf.s1">Up to 32 connections per file</b><span data-i="wf.s1p">See the speed of the last minute, the time left and every connection.</span></div></li>
+          <li><div><b data-i="wf.s2">Sorted by type</b><span data-i="wf.s2p">Videos, music, programs, documents and archives each go to their own folder.</span></div></li>
+          <li><div><b data-i="wf.s3">Queues and a scheduler</b><span data-i="wf.s3p">Start downloads at night, limit the speed, and shut the PC down when they finish.</span></div></li>
+          <li><div><b data-i="wf.s4">Download in the background</b><span data-i="wf.s4p">Barq keeps working next to the clock and tells you when a file is ready.</span></div></li>
+        </ol>
+      </div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h4 data-i="wc1.h">Grabber</h4><p data-i="wc1.p">Give it a page and it finds every file on it, so you pick what to download.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-gauge"/></svg></div><h4 data-i="wc2.h">Speed limit</h4><p data-i="wc2.p">Leave room for others on the same internet, for one download or for all.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-resume"/></svg></div><h4 data-i="wc3.h">Updates itself</h4><p data-i="wc3.p">Barq tells you when a new version is out and installs it after a safety check of the file.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. torrents -->
+<section class="block alt" id="torrents">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>4</b><span data-i="wt.num">Torrents</span></div>
+      <h2 data-i="wt.h">Torrents in the same list</h2>
+      <p data-i="wt.p">Open a magnet link or a .torrent file and Barq shows its files in seconds. Choose only what you need.</p>
+    </div>
+    <div class="split rev">
+      <div class="shotcard">
+        <img class="only-en" src="assets/v2/shots/w_torrent_en.webp" alt="Adding a torrent: choose its files" width="659" height="530" loading="lazy">
+        <img class="only-ar" src="assets/v2/shots/w_torrent_ar.webp" alt="إضافة تورنت: اختار ملفاته" width="659" height="530" loading="lazy">
+      </div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="wt.s1">Pick the files</b><span data-i="wt.s1p">Tick the files you want and give some of them a higher priority.</span></div></li>
+          <li><div><b data-i="wt.s2">Start before the list arrives</b><span data-i="wt.s2p">Barq picks the files as soon as it knows them.</span></div></li>
+          <li><div><b data-i="wt.s3">Opens magnet links from the browser</b><span data-i="wt.s3p">Click a magnet link and it goes straight to Barq.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. shield -->
+<section class="block" id="shield">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>5</b><span data-i="ws.num">Barq Shield</span></div>
+      <h2 data-i="ws.h">An ad blocker inside the extension</h2>
+      <p data-i="ws.p">Barq Shield blocks ads, trackers and pop-ups on every site, Arabic sites too, and hides the empty boxes they leave behind.</p>
+    </div>
+    <div class="split">
+      <div class="ba" id="ba">
+        <img class="ba-after" src="assets/img/shield-after.webp" alt="The same page with Barq Shield on: no ads" width="1280" height="800" loading="lazy">
+        <div class="ba-before"><img src="assets/img/shield-before.webp" alt="A news page with ads, Barq Shield off" width="1280" height="800" loading="lazy"></div>
+        <span class="ba-tag t1" data-i="ws.off">Shield off</span><span class="ba-tag t2" data-i="ws.on">Shield on</span>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Compare">
+        <i class="ba-line"></i>
+      </div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="ws.s1">Well-known filter lists</b><span data-i="ws.s1p">EasyList, AdGuard, uBlock filters, EasyPrivacy and an Arabic list. They update themselves.</span></div></li>
+          <li><div><b data-i="ws.s2">Pop-ups and fake buttons</b><span data-i="ws.s2p">Stops the windows and invisible layers that open an ad wherever you click.</span></div></li>
+          <li><div><b data-i="ws.s3">You decide</b><span data-i="ws.s3p">Pause it on one site, hide any element with one click, or add your own filters.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. looks -->
+<section class="block alt" id="looks">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>6</b><span data-i="wl.num">Two looks</span></div>
+      <h2 data-i="wl.h">Barq or Classic: you choose</h2>
+      <p data-i="wl.p">Barq looks like the phone app. Classic is the familiar table with a category tree. Light, dark, or the same as Windows. The installer asks once, and Options &gt; Themes changes it any time.</p>
+    </div>
+    <div class="look-sw" role="group" aria-label="Look">
+      <button type="button" data-look="w_main_en" aria-pressed="true" data-i="wl.b1">Barq · dark</button>
+      <button type="button" data-look="w_barq_light" aria-pressed="false" data-i="wl.b2">Barq · light</button>
+      <button type="button" data-look="w_classic_dark" aria-pressed="false" data-i="wl.b3">Classic · dark</button>
+      <button type="button" data-look="w_classic_light" aria-pressed="false" data-i="wl.b4">Classic · light</button>
+      <button type="button" data-look="w_main_ar" aria-pressed="false" data-i="wl.b5">In Arabic</button>
+    </div>
+    <img class="pcshot lookimg" id="lookImg" src="assets/v2/shots/w_main_en.webp" alt="" width="1325" height="775" loading="lazy">
+  </div>
+</section>
+
+<!-- 7. phone -->
+<section class="block" id="phone-link">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>7</b><span data-i="wp2.num">With your phone</span></div>
+      <h2 data-i="wp2.h">Your PC, in your pocket</h2>
+      <p data-i="wp2.p">Press Phone in Barq for Windows and scan the code with Barq on your phone, once. Then the phone sees and controls the PC's downloads, and files move between them with Barq Drop.</p>
+    </div>
+    <div class="split">
+      <div class="pcpair">
+        <img class="pcshot" src="assets/v2/shots/pc_phone.webp" alt="" loading="lazy" width="559" height="987" style="max-width:300px;margin-inline:auto">
+      </div>
+      <div class="txt">
+        <ol class="steps" style="margin-top:0">
+          <li><div><b data-i="wp2.s1">Send a link from the phone</b><span data-i="wp2.s1p">The PC downloads it while you are away.</span></div></li>
+          <li><div><b data-i="wp2.s2">"Send to phone" on any download</b><span data-i="wp2.s2p">Or right-click a file in Windows Explorer and send it.</span></div></li>
+          <li><div><b data-i="wp2.s3">Encrypted, on any network</b><span data-i="wp2.s3p">Fastest on the same Wi-Fi, and it works over the internet too.</span></div></li>
+        </ol>
+        <p class="small-link"><a href="index.html#together" data-i="wp2.more">How the phone and the PC work together</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. download -->
+<section class="block alt" id="get">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>8</b><span data-i="wg.num">Download</span></div>
+      <h2 data-i="wg.h">Get Barq for Windows free</h2>
+      <p data-i="wg.p">Windows 10 or 11, 64-bit. The installer adds Barq to the Start menu and offers the browser extension.</p>
+    </div>
+    <div class="dl">
+      <div class="card">
+        <h3><svg><use href="#i-win"/></svg><span data-i="wg.i.h">Installer</span></h3>
+        <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="wVer2">—</span></span><span><span data-i="dl.size">Size</span> <span id="wSize2" dir="ltr">—</span></span></div>
+        <ol>
+          <li data-i="wg.i1">Download the installer and run it.</li>
+          <li data-i="wg.i2">If Windows shows "Windows protected your PC", press "More info", then "Run anyway".</li>
+          <li data-i="wg.i3">Choose the look, then add the extension when Barq offers it.</li>
+        </ol>
+        <span class="grow"></span>
+        <a class="btn btn-primary" id="wBtn2" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-dl"/></svg><span data-i="wp.btn">Download for Windows</span></a>
+      </div>
+      <div class="card">
+        <h3><svg><use href="#i-zip"/></svg><span data-i="wg.z.h">Portable copy</span></h3>
+        <div class="meta"><span data-i="wg.z.m">A zip file, nothing to install</span></div>
+        <ol>
+          <li data-i="wg.z1">Unzip it anywhere, even on a USB stick.</li>
+          <li data-i="wg.z2">Run BarqDM.exe.</li>
+          <li data-i="wg.z3">Add the extension from the store buttons above.</li>
+        </ol>
+        <span class="grow"></span>
+        <a class="btn btn-ghost" id="wZip2" href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases/latest"><svg><use href="#i-dl"/></svg><span data-i="wg.z.btn">Download the zip</span></a>
+        <p class="small"><a href="https://github.com/abdallafouad96/barq-dm-windows-releases/releases" data-i="wg.all">All versions and their SHA-256</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. faq -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="num"><b>9</b><span data-i="fq.num">Questions</span></div>
+      <h2 data-i="fq.h">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-i="wq1">Windows says "Windows protected your PC". Is Barq safe?</summary><p data-i="wa1">Windows shows this for programs it does not know well yet. Press "More info", then "Run anyway". Every version on GitHub has its SHA-256, and Barq checks it before it installs an update.</p></details>
+      <details><summary data-i="wq2">The extension is added in Edge but does nothing</summary><p data-i="wa2">Edge adds extensions turned off. Open edge://extensions and switch Barq on, or press "Turn on extension" when Edge asks. Barq also reminds you.</p></details>
+      <details><summary data-i="wq3">Does it work with Chrome?</summary><p data-i="wa3">The extension is in the Edge and Firefox stores now. Without it, Barq still downloads any link you paste into it.</p></details>
+      <details><summary data-i="wq4">Installer or portable copy?</summary><p data-i="wa4">The installer is easier: Start menu, the extension offer and updates from inside Barq. The portable copy keeps everything in its own folder.</p></details>
+      <details><summary data-i="wq5">What does Barq send about me?</summary><p data-i="wa5">Once a day, an anonymous note to count the PCs: a random id made on your PC, the Barq version, the Windows version and the language. No name, no links, no file names.</p></details>
+      <details><summary data-i="wq6">How do I remove Barq?</summary><p data-i="wa6">From Windows Settings &gt; Apps, like any program. Your downloaded files stay where they are.</p></details>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/img/logo.png" alt="" width="32" height="32"><span>Barq</span></a>
-    <span data-i="ft.dev">Developed by Abdullah Fouad</span>
-    <span class="contacts">
-      <a href="https://www.facebook.com/Abdalla.MF2" rel="noopener">Facebook</a>
-      <a href="https://t.me/abdallafouad96" rel="noopener">Telegram</a>
-      <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a>
-    </span>
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <span data-i="ft.by">Developed by Abdullah Fouad</span>
+    <span class="grow"></span>
+    <a href="privacy.html" data-i="ft.privacy">Privacy</a>
+    <a href="https://www.facebook.com/Abdalla.MF2">Facebook</a>
+    <a href="https://t.me/abdallafouad96">Telegram</a>
+    <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a>
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=0912"></script>
-<script>
-
-/* Windows: the newest release on GitHub gives the direct links, the version and the size. */
-fetch("https://api.github.com/repos/abdallafouad96/barq-dm-windows-releases/releases/latest").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-  if (!j || !j.assets) return;
-  var v = String(j.tag_name || "").replace(/^v/i, "");
-  if (v) document.getElementById("winVer").textContent = v;
-  j.assets.forEach(function (a) {
-    if (/^BarqDM-Setup-.*\.exe$/i.test(a.name)) {
-      document.getElementById("winBtn").href = a.browser_download_url;
-      document.getElementById("winSize").textContent = Math.round(a.size / 1048576) + " MB";
-    } else if (/^BarqDM-Portable-.*\.zip$/i.test(a.name)) document.getElementById("winZip").href = a.browser_download_url;
-  });
-}).catch(function () {});
-</script>
+<div class="zoom" hidden><img alt=""></div>
+<script src="assets/v2/site.js?v=3"></script>
 </body>
 </html>
-
-

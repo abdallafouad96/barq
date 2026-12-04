@@ -3,37 +3,73 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy — Barq Integration extension</title>
-<meta name="description" content="Privacy policy of the Barq Integration browser extension: it collects nothing and talks only to the Barq program on your own computer.">
+<title>Privacy — Barq</title>
+<meta name="description" content="Privacy policy of Barq for Android, Barq for Windows and the Barq Integration browser extension. The extension collects nothing; the apps send one anonymous note a day to count users.">
 <meta name="theme-color" content="#050a18">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=0912">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v2/site.css?v=3">
 <style>
-  .policy{max-width:760px;margin:0 auto;padding:48px 20px 80px;line-height:1.75}
-  .policy h1{font-size:2rem;margin:0 0 6px}
-  .policy h2{font-size:1.2rem;margin:32px 0 8px}
-  .policy .muted{opacity:.7;margin:0 0 24px}
-  .policy ul{padding-inline-start:1.2em}
-  .policy section+section{margin-top:56px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
-  .policy [dir="rtl"]{font-family:Cairo,system-ui,sans-serif}
-  .policy a{color:inherit}
+  .policy { max-width: 780px; margin: 0 auto; padding: 48px 0 80px; }
+  .policy h1 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 8px; }
+  .policy h2 { font-size: 21px; margin: 34px 0 10px; }
+  .policy h3 { font-size: 18px; margin: 24px 0 6px; }
+  .policy p, .policy li { color: var(--mute); }
+  .policy b { color: var(--fg); }
+  .policy ul { padding-inline-start: 1.2em; margin: 8px 0 0; display: grid; gap: 6px; }
+  .policy .muted { font-size: 15px; }
+  .policy a { color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+  .policy section + section { margin-top: 64px; padding-top: 44px; border-top: 1px solid var(--line); }
+  .policy [lang="ar"] { font-family: var(--font-ar); }
+  .policy [lang="ar"] h1, .policy [lang="ar"] h2, .policy [lang="ar"] h3 { line-height: 1.5; }
 </style>
 </head>
 <body>
-<div class="bg-fx" aria-hidden="true"></div>
-<main class="policy">
-<section>
-  <h1>Barq Integration: privacy policy</h1>
-  <p class="muted">For the browser extension "Barq Integration" (Chrome, Edge and Firefox). Last updated 1 December 2026.</p>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <span class="grow"></span>
+    <a class="btn btn-ghost" href="index.html" style="padding:8px 16px;font-size:15px">barq · <span lang="ar">برق</span></a>
+  </div>
+</header>
+
+<main class="wrap policy">
+<section lang="en" dir="ltr">
+  <h1>Privacy policy</h1>
+  <p class="muted">For Barq for Android, Barq for Windows and the browser extension "Barq Integration". Last updated 4 December 2026.</p>
 
   <h2>In short</h2>
+  <p>Barq has no accounts and no ads, and it does not sell or share data. The apps send one small anonymous note a day so
+  the number of users can be counted. The browser extension sends nothing at all.</p>
+
+  <h2>The apps (Android and Windows)</h2>
+  <h3>The daily anonymous note</h3>
+  <p>At most once a day each app sends a note to Barq's own server:</p>
+  <ul>
+    <li>a random id made on your device when Barq starts for the first time (it is not tied to you);</li>
+    <li>the app version, the system version, the language, and on Android the maker and model of the phone;</li>
+    <li>on Android also: how many downloads finished or failed and why, the kinds of files, the names of the sites they
+      came from (such as youtube.com, never the links), and which parts of Barq were used (such as the browser or torrents).</li>
+  </ul>
+  <p>The server keeps the country and city that Cloudflare estimates from the connection; it does not store your IP address.
+  The note never holds your name, your links, the names of your files or what you watch.</p>
+
+  <h3>The link between your phone and your PC</h3>
+  <ul>
+    <li>Only a phone that scanned your PC's code can connect. Everything between them is encrypted with a key made from that code.</li>
+    <li>On the same network the phone and the PC talk directly. Elsewhere, Barq's relay passes the encrypted data between them and cannot read it.</li>
+    <li>To tell the phone that the PC has something new, Barq sends a wake-up through Google's Firebase Cloud Messaging. It carries no content: the phone then asks the PC itself over the encrypted link.</li>
+    <li>The pairing link opens on this website, but the code is after "#" in the address, so it is never sent to the website.</li>
+  </ul>
+
+  <h3>Downloads</h3>
+  <p>Barq downloads from the sites you choose, straight to your device. Videos are read with Barq's own reader or the
+  open-source video tools inside Barq, on your device. Barq checks for its own updates on GitHub.</p>
+
+  <h2 id="extension">The browser extension "Barq Integration"</h2>
   <p>The extension collects nothing about you and sends nothing to us or to anyone else. It only hands downloads to the
   Barq program that you installed on the same computer.</p>
-
-  <h2>What the extension does with data</h2>
   <ul>
     <li><b>Downloads:</b> when you download a file or a video, the extension sends its address, its name, the page it came
       from and that site's cookies to the Barq program on your own computer (address 127.0.0.1, which never leaves your
@@ -41,46 +77,72 @@
     <li><b>Ad blocking (Barq Shield):</b> it downloads public filter lists (such as EasyList and EasyPrivacy) from their
       own sites. These requests carry no information about you or the pages you visit. Pages are checked on your computer.</li>
     <li><b>Settings:</b> your choices are stored in the browser's own storage on your computer.</li>
-  </ul>
-
-  <h2>What it does not do</h2>
-  <ul>
-    <li>No analytics, no tracking, no advertising, no account.</li>
-    <li>It does not sell, share or transfer any data, and does not use it for anything else than downloading and ad blocking.</li>
-    <li>It does not read or send your browsing history.</li>
+    <li>No analytics, no tracking, no advertising, no account. It does not sell, share or transfer any data, does not use it
+      for anything else than downloading and ad blocking, and does not read or send your browsing history.</li>
   </ul>
 
   <h2>Contact</h2>
-  <p>Abdulla Fouad: <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a></p>
+  <p>Abdullah Fouad: <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a></p>
 </section>
 
-<section dir="rtl" lang="ar">
-  <h1>إضافة Barq Integration: سياسة الخصوصية</h1>
-  <p class="muted">لإضافة المتصفح "Barq Integration" على كروم وإيدج وفايرفوكس. آخر تحديث: 1 ديسمبر 2026.</p>
+<section lang="ar" dir="rtl">
+  <h1>سياسة الخصوصية</h1>
+  <p class="muted">لتطبيق برق للأندرويد، وبرق للويندوز، وإضافة المتصفح "Barq Integration". آخر تحديث: 4 ديسمبر 2026.</p>
 
   <h2>باختصار</h2>
-  <p>الإضافة لا تجمع أي بيانات عنك ولا ترسل شيئًا إلينا أو إلى أي جهة. هي فقط تسلّم التحميلات لبرنامج Barq المثبّت على نفس جهازك.</p>
+  <p>برق بلا حسابات وبلا إعلانات، ولا يبيع أي بيانات ولا يشاركها. التطبيقان يرسلان ملاحظة صغيرة مجهولة مرة في اليوم لمعرفة
+  عدد المستخدمين. وإضافة المتصفح لا ترسل أي شيء.</p>
 
-  <h2>ماذا تفعل الإضافة بالبيانات</h2>
+  <h2>التطبيقان (أندرويد وويندوز)</h2>
+  <h3>الملاحظة اليومية المجهولة</h3>
+  <p>مرة في اليوم على الأكثر، يرسل كل تطبيق ملاحظة إلى خادم برق:</p>
   <ul>
-    <li><b>التحميلات:</b> عند تحميل ملف أو فيديو، ترسل الإضافة رابطه واسمه والصفحة التي جاء منها وملفات تعريف الارتباط (الكوكيز)
-      الخاصة بالموقع إلى برنامج Barq على جهازك فقط (العنوان 127.0.0.1 الذي لا يخرج من جهازك). الكوكيز لازمة للتحميلات التي
-      تتطلب تسجيل الدخول. لا يُرسل شيء عبر الإنترنت.</li>
-    <li><b>حجب الإعلانات (Barq Shield):</b> تنزّل قوائم الفلاتر العامة (مثل EasyList وEasyPrivacy) من مواقعها. هذه الطلبات لا تحمل أي
-      معلومات عنك أو عن الصفحات التي تزورها، والفحص يتم على جهازك.</li>
-    <li><b>الإعدادات:</b> تُحفظ اختياراتك في مساحة التخزين الخاصة بالمتصفح على جهازك.</li>
+    <li>رقم عشوائي يُنشأ على جهازك عند أول تشغيل لبرق (لا يرتبط بك)؛</li>
+    <li>إصدار التطبيق، وإصدار النظام، واللغة، وعلى الأندرويد الشركة المصنعة وموديل الهاتف؛</li>
+    <li>وعلى الأندرويد أيضًا: عدد التحميلات التي اكتملت أو فشلت وسبب الفشل، وأنواع الملفات، وأسماء المواقع التي جاءت منها
+      (مثل youtube.com، وليس الروابط)، والأجزاء التي استُخدمت من برق (مثل المتصفح أو التورنت).</li>
+  </ul>
+  <p>يحفظ الخادم الدولة والمدينة كما تقدّرهما Cloudflare من الاتصال، ولا يحفظ عنوان IP. ولا تحتوي الملاحظة أبدًا على اسمك
+  أو روابطك أو أسماء ملفاتك أو ما تشاهده.</p>
+
+  <h3>الربط بين هاتفك وكمبيوترك</h3>
+  <ul>
+    <li>لا يستطيع الاتصال إلا الهاتف الذي مسح كود كمبيوترك، وكل ما بينهما مشفّر بمفتاح مصنوع من هذا الكود.</li>
+    <li>على نفس الشبكة يتصل الهاتف والكمبيوتر مباشرة. وفي غير ذلك، ينقل الخادم الوسيط لبرق البيانات المشفّرة بينهما ولا يستطيع قراءتها.</li>
+    <li>لإبلاغ الهاتف بأن الكمبيوتر لديه شيء جديد، يرسل برق تنبيهًا عبر خدمة Firebase Cloud Messaging من Google. التنبيه لا يحمل أي محتوى: الهاتف بعدها يسأل الكمبيوتر بنفسه عبر الاتصال المشفّر.</li>
+    <li>رابط الربط يُفتح على هذا الموقع، لكن الكود بعد علامة "#" في العنوان، فلا يُرسل إلى الموقع أبدًا.</li>
   </ul>
 
-  <h2>ما لا تفعله</h2>
+  <h3>التحميلات</h3>
+  <p>يحمّل برق من المواقع التي تختارها مباشرة إلى جهازك. وتُقرأ الفيديوهات بقارئ برق نفسه أو بأدوات الفيديو مفتوحة المصدر
+  الموجودة داخل برق، على جهازك. ويبحث برق عن تحديثاته على GitHub.</p>
+
+  <h2>إضافة المتصفح "Barq Integration"</h2>
+  <p>الإضافة لا تجمع أي بيانات عنك ولا ترسل شيئًا إلينا أو إلى أي جهة. هي فقط تسلّم التحميلات لبرنامج برق المثبّت على نفس جهازك.</p>
   <ul>
-    <li>لا إحصائيات ولا تتبع ولا إعلانات ولا حسابات.</li>
-    <li>لا تبيع أي بيانات ولا تشاركها ولا تنقلها، ولا تستخدمها في غير التحميل وحجب الإعلانات.</li>
-    <li>لا تقرأ سجل التصفح ولا ترسله.</li>
+    <li><b>التحميلات:</b> عند تحميل ملف أو فيديو، ترسل الإضافة رابطه واسمه والصفحة التي جاء منها وملفات تعريف الارتباط (الكوكيز)
+      الخاصة بالموقع إلى برنامج برق على جهازك فقط (العنوان 127.0.0.1 الذي لا يخرج من جهازك). الكوكيز لازمة للتحميلات التي
+      تتطلب تسجيل الدخول. لا يُرسل شيء عبر الإنترنت.</li>
+    <li><b>حجب الإعلانات (درع برق):</b> تنزّل قوائم الفلاتر العامة (مثل EasyList وEasyPrivacy) من مواقعها. هذه الطلبات لا تحمل أي
+      معلومات عنك أو عن الصفحات التي تزورها، والفحص يتم على جهازك.</li>
+    <li><b>الإعدادات:</b> تُحفظ اختياراتك في مساحة التخزين الخاصة بالمتصفح على جهازك.</li>
+    <li>لا إحصائيات ولا تتبع ولا إعلانات ولا حسابات. لا تبيع أي بيانات ولا تشاركها ولا تنقلها، ولا تستخدمها في غير التحميل
+      وحجب الإعلانات، ولا تقرأ سجل التصفح ولا ترسله.</li>
   </ul>
 
   <h2>التواصل</h2>
   <p>عبدالله فؤاد: <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a></p>
 </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <span class="grow"></span>
+    <a href="windows.html">Windows</a>
+    <a href="https://www.facebook.com/Abdalla.MF2">Facebook</a>
+    <a href="https://t.me/abdallafouad96">Telegram</a>
+  </div>
+</footer>
 </body>
 </html>
