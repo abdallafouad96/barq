@@ -67,7 +67,7 @@
     "q4": "برق دروب بيشتغل وأنا برّه البيت؟", "a4": "أيوه، عن طريق الإنترنت، طول ما الكمبيوتر شغال وبرق مفتوح عليه. وأسرع حاجة لما الاتنين على نفس الواي فاي.",
     "q5": "يقدر يحمّل أي فيديو؟", "a5": "الفيديوهات العامة من المواقع المشهورة، أيوه. الفيديوهات المحمية بـDRM أو اللي محتاجة تسجيل دخول ممكن متتحملش.",
     "q6": "ملفاتي بتتحفظ فين؟", "a6": "على الموبايل في Download/Barq، متقسمة فولدرات حسب النوع. وعلى الكمبيوتر في الفولدر اللي تختاره، والملفات الجاية من الموبايل في Downloads\\Barq Drop.",
-    "q7": "برق يعرف عني إيه؟", "a7": "تقريبًا ولا حاجة. مرة في اليوم برق بيبعت ملاحظة مجهولة عشان نعرف عدد المستخدمين ونصلّح المشاكل: رقم عشوائي معمول على جهازك، وإصدار التطبيق، وموديل الجهاز، وإصدار النظام، واللغة. وعلى الموبايل كمان: عدد التحميلات اللي خلصت أو فشلت، وأسماء المواقع اللي جت منها (زي youtube.com). من غير اسم ولا حساب ولا روابط ولا أسماء ملفات.",
+    "q7": "برق يعرف عني إيه؟", "a7": "تقريبًا ولا حاجة. مرة في اليوم برق بيبعت ملاحظة مجهولة عشان نعرف عدد المستخدمين ونصلّح المشاكل: رقم عشوائي معمول على جهازك، وإصدار التطبيق، وموديل الجهاز، وإصدار النظام، واللغة. وعلى الموبايل، وعلى الكمبيوتر من إصدار 1.19.3، كمان: عدد التحميلات اللي خلصت أو فشلت، وأسماء المواقع اللي جت منها (زي youtube.com). من غير اسم ولا حساب ولا روابط ولا أسماء ملفات.",
     "dl.w.zip": "أو نسخة محمولة (zip)",
     "ft.by": "تطوير عبدالله فؤاد", "ft.privacy": "الخصوصية",
 
@@ -131,7 +131,7 @@
     "wq2": "الإضافة اتضافت في Edge بس مش شغالة", "wa2": "Edge بيضيف الإضافات وهي مقفولة. افتح edge://extensions وشغّل برق، أو دوس «تشغيل الإضافة» لما Edge يسألك. وبرق كمان بيفكّرك.",
     "wq3": "بيشتغل مع كروم؟", "wa3": "الإضافة موجودة دلوقتي في متجر Edge ومتجر Firefox. ومن غيرها، برق بيحمّل أي لينك تحطه فيه.",
     "wq4": "برنامج التثبيت ولا النسخة المحمولة؟", "wa4": "برنامج التثبيت أسهل: قايمة ابدأ، وعرض الإضافة، والتحديث من جوه برق. والنسخة المحمولة بتحتفظ بكل حاجة في فولدرها.",
-    "wq5": "برق بيبعت إيه عني؟", "wa5": "مرة في اليوم، ملاحظة مجهولة عشان نعدّ الأجهزة: رقم عشوائي معمول على كمبيوترك، وإصدار برق، وإصدار الويندوز، واللغة. من غير اسم ولا روابط ولا أسماء ملفات.",
+    "wq5": "برق بيبعت إيه عني؟", "wa5": "مرة في اليوم، ملاحظة مجهولة عشان نعدّ الأجهزة: رقم عشوائي معمول على كمبيوترك، وإصدار برق، وإصدار الويندوز، واللغة. ومن إصدار 1.19.3 كمان: عدد التحميلات اللي خلصت أو فشلت وسببها، وأنواع الملفات، وأسماء المواقع اللي جت منها (زي youtube.com)، والأجزاء اللي استخدمتها من برق. من غير اسم ولا روابط ولا أسماء ملفات.",
     "wq6": "أشيل برق إزاي؟", "wa6": "من إعدادات الويندوز ← التطبيقات، زي أي برنامج. والملفات اللي حمّلتها بتفضل مكانها."
   };
   var EN = {};
@@ -203,6 +203,51 @@
   });
   var ba = document.getElementById("ba");
   if (ba) { var rg = ba.querySelector(".ba-range"); rg.addEventListener("input", function () { ba.style.setProperty("--x", rg.value + "%"); }); }
+
+  // Visits: which page was opened and which download button was pressed, with a fixed word for where the visitor came
+  // from (?src=fb in the link, else the site that sent them). No cookie, no id: Barq's server adds one to a count for the
+  // day and keeps no address. Only on the published site, and not when the browser asks not to be tracked.
+  (function () {
+    var STATS = "https://barq-stats.barq-link.workers.dev/v1/visit";
+    if (!/\.github\.io$/i.test(location.hostname) || !navigator.sendBeacon) return;
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true) return;
+    var src = "";
+    try { src = sessionStorage.getItem("barq-src") || ""; } catch (e) {}
+    if (!src) {
+      var q = /[?&]src=([a-z0-9_-]{1,24})(?:&|$)/i.exec(location.search);
+      var h = ""; try { h = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+      src = q ? q[1].toLowerCase() : !h || h === location.hostname ? "direct"
+        : /facebook|(^|\.)fb\.(com|me)$|messenger/.test(h) ? "fb"
+        : /(^|\.)t\.me$|telegram/.test(h) ? "tg"
+        : /tiktok|musically|ss\.android\.ugc/.test(h) ? "tt"
+        : /instagram/.test(h) ? "ig"
+        : /youtube|(^|\.)youtu\.be$/.test(h) ? "yt"
+        : /whatsapp|(^|\.)wa\.me$/.test(h) ? "wa"
+        : /reddit/.test(h) ? "reddit"
+        : /(^|\.)(x|twitter|t)\.com?$/.test(h) ? "x"
+        : /(^|\.)google\.[a-z.]+$|googlequicksearchbox/.test(h) ? "google"
+        : /(^|\.)github\.com$/.test(h) ? "github" : "other";
+      try { sessionStorage.setItem("barq-src", src); } catch (e) {}
+    }
+    function send(ev) { try { navigator.sendBeacon(STATS, JSON.stringify({ ev: ev, src: src })); } catch (e) {} }
+    var page = /windows\.html$/i.test(location.pathname) ? "view_windows" : /privacy\.html$/i.test(location.pathname) ? "view_privacy"
+      : /(\/|index\.html)$/i.test(location.pathname) ? "view_home" : "";
+    if (page) send(page);
+    function pressed(e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || (e.type === "auxclick" && e.button !== 1)) return;
+      var id = a.id || "", u = a.href || "";
+      var ev = /^wBtn/.test(id) || /BarqDM-Setup-[^/]*\.exe$/i.test(u) ? "dl_windows"
+        : /^wZip/.test(id) || /BarqDM-Portable-[^/]*\.zip$/i.test(u) ? "dl_portable"
+        : id === "a32" || /armeabi[^/]*\.apk$/i.test(u) ? "dl_android32"
+        : id === "aBtn" || /\/Barq\.apk$/i.test(u) ? "dl_android"
+        : /microsoftedge\.microsoft\.com\/addons/i.test(u) ? "ext_edge"
+        : /addons\.mozilla\.org/i.test(u) ? "ext_firefox" : "";
+      if (ev) send(ev);
+    }
+    document.addEventListener("click", pressed, true);
+    document.addEventListener("auxclick", pressed, true);
+  })();
 
   // the latest versions
   function mb(b) { return Math.round(b / 1048576) + " MB"; }
