@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ar-title="برق للأندرويد — حمّل من أي تطبيق">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barq for Android — download from any app</title>
+<meta name="description" content="Barq for Android: share a video from any app and pick the quality, download big files over many connections, torrents, a browser without ads, a floating window, and a link to your PC. Free, no ads, no account. English and Arabic.">
+<meta property="og:title" content="Barq for Android">
+<meta property="og:description" content="Share a video from any app to Barq and keep watching. Free, no ads, no account.">
+<meta property="og:image" content="https://abdallafouad96.github.io/barq/assets/v2/shots/share_yt_sheet.webp">
+<meta name="theme-color" content="#050a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
+<script>
+  (function () {
+    var d = document.documentElement, m = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    function set() { d.setAttribute("data-theme", m && m.matches ? "light" : "dark"); }
+    set(); if (m) { if (m.addEventListener) m.addEventListener("change", set); else if (m.addListener) m.addListener(set); }
+    var l = null; try { l = localStorage.getItem("barq-lang"); } catch (e) {}
+    if (!l) l = /^ar/i.test(navigator.language || "") ? "ar" : "en";
+    if (l === "ar") { d.lang = "ar"; d.dir = "rtl"; }
+  })();
+</script>
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/v3/site.css?v=1">
+<link rel="stylesheet" href="assets/v3/live.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 4 13 8-13 8z"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <nav class="links">
+      <a href="android.html" aria-current="page" data-i="nav.and">Android</a>
+      <a href="windows.html" data-i="nav.win">Windows</a>
+      <a href="index.html#together" data-i="nav.both">Phone + PC</a>
+      <a href="#faq" data-i="nav.faq">FAQ</a>
+    </nav>
+    <span class="grow"></span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
+    <a class="btn btn-primary" href="#get" style="padding:9px 16px;font-size:15px"><svg><use href="#i-dl"/></svg><span data-i="nav.dl">Download</span></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- try it: the app on the page, the visitor shares the video to Barq -->
+<section class="hero hc">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow" data-i="an.eye">Barq for Android · Android 10 and newer</span>
+      <h1 data-i="an.h">Try Barq <em>right here.</em></h1>
+      <p class="lead" data-i="an.p">This is Barq for Android on the page, the way it really looks. Share the video to Barq as you would on your phone, and keep watching.</p>
+      <div class="cta">
+        <a class="btn btn-primary" id="aBtn2" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq.apk"><svg><use href="#i-dl"/></svg><span class="two"><span data-i="dl.a.btn">Download for Android</span><small><span data-i="dl.ver">Version</span> <span id="aVer2">—</span> · <span id="aSize2" dir="ltr">—</span></small></span></a>
+      </div>
+      <ul class="ticks"><li data-i="t1">Free</li><li data-i="t2">No ads</li><li data-i="t3">No account</li><li data-i="t4">English and Arabic</li></ul>
+    </div>
+    <div class="stage" id="tryStage"></div>
+    <div>
+      <p class="check-h" data-i="try.h">Your turn:</p>
+      <ol class="check" id="tryList">
+        <li data-i="try.1">Tap "Share" under the video</li>
+        <li data-i="try.2">Choose Barq</li>
+        <li data-i="try.3">Pick a quality</li>
+        <li data-i="try.4">Tap "Start download"</li>
+        <li data-i="try.5">Tap the floating window</li>
+        <li data-i="try.6">Tap "Open Barq"</li>
+      </ol>
+      <p class="done-msg" id="tryDone" aria-live="polite"></p>
+      <button class="linkbtn" type="button" id="tryWatch"><svg><use href="#i-play"/></svg><span data-i="try.watch">Or just watch it</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- the tour -->
+<section class="block alt" id="tour">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-i="ta.k">What Barq does</span>
+      <h2 data-i="ta.h">See it work, step by step</h2>
+      <p data-i="ta.p">This is the app itself, not a video: touch it and it answers.</p>
+    </div>
+    <div class="tour">
+      <div class="steps">
+        <div class="tstep" data-scene="share"><span class="n">1</span><h3 data-i="ta.1.h">Share from any app</h3>
+          <p data-i="ta.1.p">Watching a video? Tap Share, then Barq. Pick the quality and keep watching: a floating window shows the progress over any app.</p>
+          <ul class="mini"><li data-i="ta.1.a">YouTube, TikTok, Facebook, Instagram, X and more</li><li data-i="ta.1.b">Every quality with its real size, video or sound only, MP4 or MKV</li><li data-i="ta.1.c">The floating window shrinks to a bubble; tap it to see and control your downloads</li></ul>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="list"><span class="n">2</span><h3 data-i="ta.2.h">Your downloads, sorted</h3>
+          <p data-i="ta.2.p">Videos, archives, torrents and apps, each in its place. Switch to the grid to see previews, and pause or resume with one tap.</p>
+          <ul class="mini"><li data-i="ta.2.a">Each file is split into parts that download together</li><li data-i="ta.2.b">If the internet drops, it goes on by itself</li><li data-i="ta.2.c">Saved in Download/Barq, in a folder for each type</li></ul>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="torrent"><span class="n">3</span><h3 data-i="ta.3.h">Torrents, file by file</h3>
+          <p data-i="ta.3.p">Open a magnet link or a .torrent file, keep only the files you want, or download in order to watch while it downloads.</p>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="browser"><span class="n">4</span><h3 data-i="ta.4.h">A browser without ads</h3>
+          <p data-i="ta.4.p">Barq's own browser blocks ads, pop-ups and fake play buttons, on Arabic sites too. When a video plays, a Download button shows up on it.</p>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="settings"><span class="n">5</span><h3 data-i="ta.5.h">Downloads your way</h3>
+          <p data-i="ta.5.p">Only on Wi-Fi to save your mobile data, only at set times, and as many at once as you like.</p>
+          <ul class="mini"><li data-i="ta.5.a">How many connections each file uses</li></ul>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="looks"><span class="n">6</span><h3 data-i="ta.6.h">Make it yours</h3>
+          <p data-i="ta.6.p">Light, dark or the same as your phone, a pure black background for OLED screens, and an accent colour that tints the whole app.</p>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+        <div class="tstep" data-scene="devices"><span class="n">7</span><h3 data-i="ta.7.h">Your PC in your pocket</h3>
+          <p data-i="ta.7.p">Linked with Barq on your PC: send it a link to download, see its downloads, and copy finished files to the phone.</p>
+          <p class="small-link"><a href="index.html#together" data-i="ta.7.m">How the phone and the PC work together</a></p>
+          <button class="again" type="button"><svg width="15" height="15"><use href="#i-again"/></svg><span data-i="again">Play again</span></button></div>
+      </div>
+      <div class="stage" id="tourPhone"></div>
+    </div>
+  </div>
+</section>
+
+<!-- download -->
+<section class="block" id="get">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-i="dl.k">Download</span>
+      <h2 data-i="ag.h">Get Barq for Android free</h2>
+      <p data-i="ag.p">Android 10 or newer. Barq updates itself when a new version is out.</p>
+    </div>
+    <div class="dl">
+      <div class="card">
+        <h3><svg><use href="#i-android"/></svg><span data-i="ag.c.h">Install Barq</span></h3>
+        <div class="meta"><span><span data-i="dl.ver">Version</span> <span id="aVer">—</span></span><span><span data-i="dl.size">Size</span> <span id="aSize" dir="ltr">—</span></span><span data-i="dl.a.req">Android 10+</span></div>
+        <ol>
+          <li data-i="dl.a1">Download the APK file.</li>
+          <li data-i="dl.a2">If Android asks, allow installs from your browser.</li>
+          <li data-i="dl.a3">Open Barq. It asks for its permissions once.</li>
+        </ol>
+        <span class="grow"></span>
+        <a class="btn btn-primary" id="aBtn" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq.apk"><svg><use href="#i-dl"/></svg><span data-i="dl.a.btn">Download for Android</span></a>
+      </div>
+      <div class="card">
+        <h3><span data-i="ag.o.h">Good to know</span></h3>
+        <p class="small"><b data-i="dl.a.old">Older phone (32-bit)?</b> <a id="a32" href="https://github.com/abdallafouad96/barq/releases/latest/download/Barq_armeabi-v7a.apk" data-i="dl.a.old.l">Get this version</a></p>
+        <p class="small" data-i="dl.a.upd">Have Barq 0.24.1 or older? If "Update now" does not finish, download Barq here and install it over the old one. Your downloads and settings stay.</p>
+        <p class="small" data-i="ag.pc">Have a PC? <a href="windows.html">Barq for Windows</a> links with your phone in a few seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- questions -->
+<section class="block alt" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker" data-i="fq.k">Questions</span>
+      <h2 data-i="fq.h">Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary data-i="q1">Is Barq free?</summary><p data-i="a1">Yes. No ads, no account and no paid version.</p></details>
+      <details><summary data-i="aq1">Android says it blocked the install. What do I do?</summary><p data-i="aa1">Barq comes as an APK from this site, not from a store, so Android asks once. Allow installs from the browser you downloaded it with, then open the file again.</p></details>
+      <details><summary data-i="q5">Can it download any video?</summary><p data-i="a5">Public videos from popular sites, yes. Videos protected by DRM, or that need you to sign in, may not download.</p></details>
+      <details><summary data-i="aq2">Where are my files saved?</summary><p data-i="aa2">In Download/Barq on the phone, sorted into folders by type. Files sent from your PC go to Download/Barq/Barq Drop.</p></details>
+      <details><summary data-i="q2">Do I need the PC app to use Barq on my phone?</summary><p data-i="a2">No. Each app works on its own. Link them only if you want to send files between them and control the PC from the phone.</p></details>
+      <details><summary data-i="aq3">What does Barq know about me?</summary><p data-i="aa3">Almost nothing. Once a day Barq sends an anonymous note so we can count users and fix problems: a random id made on your phone, the app version, the phone model, the Android version and the language, how many downloads finished or failed, and the names of the sites they came from (like youtube.com). No name, no account, no links and no file names. <a href="privacy.html">The privacy policy</a></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
+    <span data-i="ft.by">Developed by Abdullah Fouad</span>
+    <span class="grow"></span>
+    <a href="index.html" data-i="ft.home">Home</a>
+    <a href="windows.html" data-i="nav.win">Windows</a>
+    <a href="privacy.html" data-i="ft.privacy">Privacy</a>
+    <a href="https://www.facebook.com/Abdalla.MF2">Facebook</a>
+    <a href="https://t.me/abdallafouad96">Telegram</a>
+    <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a>
+  </div>
+</footer>
+
+<script src="assets/v3/live.js?v=1"></script>
+<script src="assets/v3/site.js?v=1"></script>
+</body>
+</html>

@@ -10,7 +10,15 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2/site.css?v=4">
+<script>
+  // the device's theme, before the page paints
+  (function () {
+    var d = document.documentElement, m = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    function set() { d.setAttribute("data-theme", m && m.matches ? "light" : "dark"); }
+    set(); if (m) { if (m.addEventListener) m.addEventListener("change", set); else if (m.addListener) m.addListener(set); }
+  })();
+</script>
+<link rel="stylesheet" href="assets/v3/site.css?v=1">
 <style>
   .policy { max-width: 780px; margin: 0 auto; padding: 48px 0 80px; }
   .policy h1 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 8px; }
@@ -31,7 +39,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
     <span class="grow"></span>
-    <a class="btn btn-ghost" href="index.html" style="padding:8px 16px;font-size:15px">barq · <span lang="ar">برق</span></a>
+    <a class="btn btn-ghost" href="index.html" style="padding:8px 16px;font-size:15px">barq · <bdi lang="ar">برق</bdi></a>
   </div>
 </header>
 
@@ -165,10 +173,13 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/img/logo.png" alt=""><span>Barq</span></a>
     <span class="grow"></span>
+    <a href="index.html">Home · الرئيسية</a>
+    <a href="android.html">Android</a>
     <a href="windows.html">Windows</a>
     <a href="https://www.facebook.com/Abdalla.MF2">Facebook</a>
     <a href="https://t.me/abdallafouad96">Telegram</a>
   </div>
 </footer>
+<script src="assets/v3/site.js?v=1"></script>
 </body>
 </html>
