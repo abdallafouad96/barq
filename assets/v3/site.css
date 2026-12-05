@@ -39,6 +39,13 @@ html[lang="ar"] .only-en, html:not([lang="ar"]) .only-ar { display: none !import
 .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
 .lang button { border: 0; background: none; padding: 4px 12px; border-radius: 99px; cursor: pointer; font-size: 14px; color: var(--mute); }
 .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+/* light / dark button: the sun shows on dark pages (press for light), the moon on light pages */
+.theme { width: 36px; height: 36px; flex: none; display: inline-grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 99px; background: none; color: var(--mute); transition: color .2s, border-color .2s; }
+.theme:hover { color: var(--fg); border-color: var(--accent); }
+.theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+html[data-theme="light"] .theme .sun, html[data-theme="dark"] .theme .moon { display: none; }
 .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 14px; font-weight: 600; font-size: 16px; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s, border-color .2s; }
 .btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; flex: none; }
 .btn:hover { transform: translateY(-1px); }
@@ -125,6 +132,7 @@ footer a:hover { color: var(--fg); }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
+  .nav .wrap { gap: 10px; }
   .nav .btn span { display: none; }
   .appcard .shot { height: 260px; }
   .appcard .shot .phone { width: 170px; margin-bottom: -150px; }

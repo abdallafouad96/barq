@@ -188,6 +188,30 @@
     document.addEventListener("auxclick", pressed, true);
   })();
 
+  // light / dark button: the device's theme until it is pressed; pressing back to the device's theme forgets the choice
+  (function () {
+    var R = document.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
+    var btns = document.querySelectorAll("button.theme"); if (!btns.length) return;
+    var lab = { en: { light: "Light colors", dark: "Dark colors" }, ar: { light: "ألوان فاتحة", dark: "ألوان غامقة" } };
+    function cur() { return R.getAttribute("data-theme") === "light" ? "light" : "dark"; }
+    function label() {
+      var t = lab[R.lang === "ar" ? "ar" : "en"][cur() === "light" ? "dark" : "light"];
+      btns.forEach(function (b) { b.setAttribute("aria-label", t); b.title = t; });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var to = cur() === "light" ? "dark" : "light", dev = mq && mq.matches ? "light" : "dark";
+        try { if (to === dev) localStorage.removeItem("barq-theme"); else localStorage.setItem("barq-theme", to); } catch (e) {}
+        R.setAttribute("data-theme", to);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (c) { c.content = to === "light" ? "#f5f7fc" : "#050a18"; });
+        label();
+      });
+    });
+    document.addEventListener("barq-lang", label);
+    if (mq) { if (mq.addEventListener) mq.addEventListener("change", label); else if (mq.addListener) mq.addListener(label); }
+    label();
+  })();
+
   // the latest versions, on every element that shows them (aVer, aVer2, ...)
   function mb(b) { return Math.round(b / 1048576) + " MB"; }
   function each(ids, f) { ids.forEach(function (id) { var e = document.getElementById(id); if (e) f(e); }); }

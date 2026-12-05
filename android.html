@@ -13,7 +13,13 @@
 <script>
   (function () {
     var d = document.documentElement, m = window.matchMedia ? matchMedia("(prefers-color-scheme: light)") : null;
-    function set() { d.setAttribute("data-theme", m && m.matches ? "light" : "dark"); }
+    function set() { // the saved light/dark choice (only after the button is pressed), else the device's
+      var t = null; try { t = localStorage.getItem("barq-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = m && m.matches ? "light" : "dark";
+      d.setAttribute("data-theme", t);
+      var c = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < c.length; i++) c[i].content = t === "light" ? "#f5f7fc" : "#050a18";
+    }
     set(); if (m) { if (m.addEventListener) m.addEventListener("change", set); else if (m.addListener) m.addListener(set); }
     var l = null; try { l = localStorage.getItem("barq-lang"); } catch (e) {}
     if (!l) l = /^ar/i.test(navigator.language || "") ? "ar" : "en";
@@ -23,7 +29,7 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v3/site.css?v=1">
+<link rel="stylesheet" href="assets/v3/site.css?v=2">
 <link rel="stylesheet" href="assets/v3/live.css?v=1">
 </head>
 <body>
@@ -44,6 +50,7 @@
       <a href="#faq" data-i="nav.faq">FAQ</a>
     </nav>
     <span class="grow"></span>
+    <button type="button" class="theme" aria-label="Light or dark colors" title="Light or dark colors"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="ar" aria-pressed="false">عربي</button></div>
     <a class="btn btn-primary" href="#get" style="padding:9px 16px;font-size:15px"><svg><use href="#i-dl"/></svg><span data-i="nav.dl">Download</span></a>
   </div>
@@ -184,6 +191,6 @@
 </footer>
 
 <script src="assets/v3/live.js?v=1"></script>
-<script src="assets/v3/site.js?v=2"></script>
+<script src="assets/v3/site.js?v=3"></script>
 </body>
 </html>
