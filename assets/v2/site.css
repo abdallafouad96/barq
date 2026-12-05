@@ -1,8 +1,11 @@
-/* Barq website v2: one page, sections in order. Dark navy, one blue accent. LTR and RTL. */
+/* Barq website v2: one page, sections in order. Dark navy, one blue accent. LTR and RTL.
+   Light colours when the device is set to light (Windows: Settings > Personalization > Colors), at the end. */
 :root {
   --bg: #050a18; --bg2: #0a1230; --panel: #0c1630; --panel2: #101c3c;
   --line: rgba(110,160,255,.18); --fg: #eaf0ff; --mute: #9aa9cc; --accent: #2f7bff; --accent-soft: rgba(47,123,255,.14);
   --ok: #4cc38a; --radius: 20px;
+  --nav-bg: rgba(5,10,24,.82); --alt-bg: rgba(12,22,48,.55); --link: #8fb6ff; --glow: rgba(47,123,255,.22);
+  --shadow: rgba(0,0,0,.5); --shadow-soft: rgba(0,0,0,.45); --hover-line: rgba(110,160,255,.45);
   --font-latin: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ar: "Cairo", "Segoe UI", Tahoma, sans-serif;
   color-scheme: dark;
@@ -22,7 +25,7 @@ html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { line-height: 1.45; 
 p { margin: 0; }
 
 /* header */
-.nav { position: sticky; top: 0; z-index: 50; background: rgba(5,10,24,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+.nav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line); }
 .nav .wrap { display: flex; align-items: center; gap: 18px; height: 64px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
@@ -41,12 +44,12 @@ p { margin: 0; }
 .btn-primary { background: var(--accent); color: #fff; }
 .btn-primary:hover { background: #4a8dff; }
 .btn-ghost { border-color: var(--line); background: var(--panel); }
-.btn-ghost:hover { border-color: rgba(110,160,255,.45); }
+.btn-ghost:hover { border-color: var(--hover-line); }
 .btn small { display: block; font-weight: 500; font-size: 12.5px; opacity: .8; }
 .btn .two { text-align: start; line-height: 1.25; }
 
 /* hero */
-.hero { padding: 64px 0 40px; background: radial-gradient(900px 480px at 50% -10%, rgba(47,123,255,.22), transparent 70%); }
+.hero { padding: 64px 0 40px; background: radial-gradient(900px 480px at 50% -10%, var(--glow), transparent 70%); }
 .hero .wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: center; }
 .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 12px; }
 .hero h1 { font-size: clamp(34px, 5vw, 54px); }
@@ -56,12 +59,12 @@ p { margin: 0; }
 .ticks li::before { content: "✓"; color: var(--ok); margin-inline-end: 7px; font-weight: 700; }
 
 .vid { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #050a18; aspect-ratio: 16 / 9;
-  box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  box-shadow: 0 30px 80px var(--shadow); }
 .vid video { width: 100%; height: 100%; object-fit: cover; }
 
 /* section frame */
 section.block { padding: 84px 0; border-top: 1px solid var(--line); }
-section.block.alt { background: linear-gradient(180deg, rgba(12,22,48,.55), rgba(5,10,24,0)); }
+section.block.alt { background: linear-gradient(180deg, var(--alt-bg), transparent); }
 .head { max-width: 760px; margin-bottom: 40px; }
 .head .num { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 700; font-size: 15px; margin-bottom: 10px; }
 .head .num b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
@@ -95,13 +98,13 @@ section.block.alt { background: linear-gradient(180deg, rgba(12,22,48,.55), rgba
 .strip figcaption { color: var(--mute); font-size: 14.5px; margin-top: 10px; text-align: center; }
 
 .pair2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 520px; margin-inline: auto; }
-.pair2 img { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+.pair2 img { border-radius: 18px; border: 1px solid var(--line); box-shadow: 0 24px 60px var(--shadow-soft); }
 .pair2 img:last-child { margin-top: 40px; }
 
 /* windows */
-.pcshot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.pcshot { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px var(--shadow); }
 .pcpair { position: relative; }
-.pcpair .over { position: absolute; width: 58%; inset-inline-end: -14px; bottom: -36px; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0,0,0,.7); }
+.pcpair .over { position: absolute; width: 58%; inset-inline-end: -14px; bottom: -36px; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 20px 60px var(--shadow); }
 
 /* together */
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 56px; }
@@ -131,7 +134,7 @@ section.block.alt { background: linear-gradient(180deg, rgba(12,22,48,.55), rgba
 .dl h3 svg { width: 26px; height: 26px; stroke: var(--accent); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--mute); font-size: 14.5px; }
 .dl .small { color: var(--mute); font-size: 14.5px; }
-.dl .small a { color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+.dl .small a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 .dl ol { margin: 4px 0 0; padding-inline-start: 20px; color: var(--mute); font-size: 15px; }
 .dl .grow { flex: 1; }
 
@@ -158,7 +161,7 @@ html[lang="ar"] .only-en, html:not([lang="ar"]) .only-ar { display: none !import
 .links a[aria-current="page"] { color: var(--fg); background: var(--accent-soft); }
 .hero-pc .pcshot { width: 100%; }
 .shotcard { display: grid; place-items: center; }
-.shotcard img { border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.55); max-height: 560px; width: auto; }
+.shotcard img { border-radius: 18px; box-shadow: 0 30px 80px var(--shadow); max-height: 560px; width: auto; }
 .stores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .stores .btn { padding: 11px 18px; }
 .look-sw { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
@@ -166,15 +169,21 @@ html[lang="ar"] .only-en, html:not([lang="ar"]) .only-ar { display: none !import
 .look-sw button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 .lookimg { width: 100%; }
 .small-link { margin-top: 22px; font-size: 15px; }
-.small-link a { color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+.small-link a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 /* before / after slider (Barq Shield) */
-.ba { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; box-shadow: 0 30px 80px rgba(0,0,0,.5); --x: 50%; }
+.ba { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; box-shadow: 0 30px 80px var(--shadow); --x: 50%; }
 .ba img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 .ba-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.3); pointer-events: none; }
 .ba-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; direction: ltr; }
 .ba-tag { position: absolute; top: 12px; padding: 3px 10px; border-radius: 99px; font-size: 13px; background: rgba(5,10,24,.8); color: #fff; pointer-events: none; }
 .ba-tag.t1 { left: 12px; } .ba-tag.t2 { right: 12px; }
+/* Chrome: the extension from Barq's folder */
+.need.chrome { border-style: solid; background: var(--panel); }
+.need.chrome b { color: var(--fg); font-size: 16px; }
+.need.chrome p { margin-top: 6px; }
+.need.chrome ol { margin: 10px 0 0; padding-inline-start: 22px; display: grid; gap: 4px; }
+.faq details p a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 960px) {
   .links { display: none; }
@@ -198,3 +207,16 @@ html[lang="ar"] .only-en, html:not([lang="ar"]) .only-ar { display: none !import
   .hero .cta .btn { flex: 1 1 100%; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* light: follows the device's setting */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f5f7fc; --bg2: #eaf0fb; --panel: #ffffff; --panel2: #f0f4fb;
+    --line: rgba(22,48,110,.14); --fg: #0b1633; --mute: #4d5b7c; --accent: #1f66f2; --accent-soft: rgba(31,102,242,.10);
+    --ok: #1b9a5e; --nav-bg: rgba(245,247,252,.86); --alt-bg: #eaf0fb; --link: #1856d6; --glow: rgba(31,102,242,.14);
+    --shadow: rgba(16,32,80,.20); --shadow-soft: rgba(16,32,80,.16); --hover-line: rgba(31,102,242,.45);
+    color-scheme: light;
+  }
+  .btn-primary:hover { background: #3a7bff; }
+  .card, .fact, .btn-ghost, .look-sw button { box-shadow: 0 1px 2px rgba(16,32,80,.05); }
+}

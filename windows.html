@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Barq for Windows — a fast download manager for your PC</title>
-<meta name="description" content="Barq for Windows: many connections per file, videos in the quality you pick, torrents, a browser extension for Edge and Firefox with an ad blocker, and a link to your phone. Free, no ads, no account. English and Arabic.">
+<meta name="description" content="Barq for Windows: many connections per file, videos in the quality you pick, torrents, a browser extension for Edge, Firefox and Chrome with an ad blocker, and a link to your phone. Free, no ads, no account. English and Arabic.">
 <meta property="og:title" content="Barq for Windows">
 <meta property="og:description" content="A fast, free download manager for Windows 10 and 11, with a browser extension and a link to your phone.">
 <meta property="og:image" content="https://abdallafouad96.github.io/barq/assets/v2/shots/w_main_en.webp">
-<meta name="theme-color" content="#050a18">
+<meta name="theme-color" content="#050a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2/site.css?v=3">
+<link rel="stylesheet" href="assets/v2/site.css?v=4">
 <script>
   (function () { var l = null; try { l = localStorage.getItem("barq-lang"); } catch (e) {}
     if (!l) l = /^ar/i.test(navigator.language || "") ? "ar" : "en";
@@ -77,7 +78,7 @@
     <div class="head">
       <div class="num"><b>1</b><span data-i="wx.num">The browser extension</span></div>
       <h2 data-i="wx.h">Your browser's downloads go to Barq</h2>
-      <p data-i="wx.p">Add the Barq extension to Edge or Firefox. Barq offers it when you install it, or get it from the store.</p>
+      <p data-i="wx.p">Add the Barq extension to Edge or Firefox from their stores, or to Chrome from Barq's own folder. Barq offers it when you install it.</p>
     </div>
     <div class="split">
       <div class="txt">
@@ -92,6 +93,16 @@
           <a class="btn btn-ghost" href="https://addons.mozilla.org/firefox/addon/barq-dm-integration/" rel="noopener"><span class="two"><span data-i="wx.ff">Get it for Firefox</span><small>Firefox Add-ons</small></span></a>
         </div>
         <p class="need" data-i="wx.tip">Edge adds the extension turned off. If Edge says a new extension was added, press "Turn on extension". Or open edge://extensions and switch Barq on.</p>
+        <div class="need chrome" id="chrome">
+          <b data-i="wc.h">Using Chrome?</b>
+          <p data-i="wc.p">Barq is not in Chrome's store yet, so Chrome takes it from Barq's folder: once, about a minute. In Barq, open Help &gt; Install the browser extension &gt; Google Chrome: its buttons copy everything for you.</p>
+          <ol>
+            <li data-i="wc.1">In Chrome, open a new tab, type chrome://extensions and press Enter.</li>
+            <li data-i="wc.2">Turn on "Developer mode" at the top of the page.</li>
+            <li data-i="wc.3">Press "Load unpacked" and choose the folder extension\chrome-edge inside Barq's folder (Barq's window copies it for you).</li>
+            <li data-i="wc.4">Done. Leave Developer mode on.</li>
+          </ol>
+        </div>
       </div>
       <div class="shotcard">
         <img class="only-en" src="assets/v2/shots/w_info_en.webp" alt="The window that opens for a new download" width="700" height="523" loading="lazy">
@@ -293,7 +304,7 @@
     <div class="faq">
       <details><summary data-i="wq1">Windows says "Windows protected your PC". Is Barq safe?</summary><p data-i="wa1">Windows shows this for programs it does not know well yet. Press "More info", then "Run anyway". Every version on GitHub has its SHA-256, and Barq checks it before it installs an update.</p></details>
       <details><summary data-i="wq2">The extension is added in Edge but does nothing</summary><p data-i="wa2">Edge adds extensions turned off. Open edge://extensions and switch Barq on, or press "Turn on extension" when Edge asks. Barq also reminds you.</p></details>
-      <details><summary data-i="wq3">Does it work with Chrome?</summary><p data-i="wa3">The extension is in the Edge and Firefox stores now. Without it, Barq still downloads any link you paste into it.</p></details>
+      <details><summary data-i="wq3">Does it work with Chrome?</summary><p data-i="wa3">Yes. Chrome's store does not have the extension yet, so Chrome takes it from Barq's folder: in Barq, Help &gt; Install the browser extension &gt; Google Chrome (once, about a minute; <a href="#chrome">the steps</a>). Without it, Barq still downloads any link you paste into it.</p></details>
       <details><summary data-i="wq4">Installer or portable copy?</summary><p data-i="wa4">The installer is easier: Start menu, the extension offer and updates from inside Barq. The portable copy keeps everything in its own folder.</p></details>
       <details><summary data-i="wq5">What does Barq send about me?</summary><p data-i="wa5">Once a day, an anonymous note to count the PCs: a random id made on your PC, the Barq version, the Windows version and the language. From version 1.19.3 also: how many downloads finished or failed and why, the kinds of files, the names of the sites they came from (like youtube.com) and which parts of Barq you used. No name, no links, no file names.</p></details>
       <details><summary data-i="wq6">How do I remove Barq?</summary><p data-i="wa6">From Windows Settings &gt; Apps, like any program. Your downloaded files stay where they are.</p></details>
@@ -315,6 +326,6 @@
 </footer>
 
 <div class="zoom" hidden><img alt=""></div>
-<script src="assets/v2/site.js?v=4"></script>
+<script src="assets/v2/site.js?v=5"></script>
 </body>
 </html>

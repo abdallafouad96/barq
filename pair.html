@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect Barq to your PC</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#050a18">
+<meta name="theme-color" content="#050a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <style>
   :root { --bg: #050a18; --panel: #0c1630; --line: #1a2850; --fg: #eaf0ff; --mute: #9aa8c8; --accent: #2f7bff; --accent2: #38bdf8; }
@@ -23,6 +24,13 @@
   .pc { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(47,123,255,.16); color: var(--accent2); font-weight: 700; margin-bottom: 14px; direction: ltr; }
   .bad { color: #f5707a; }
   small { display: block; color: var(--mute); margin-top: 18px; font-size: 13px; }
+  /* light, when the phone or PC is set to light */
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f5f7fc; --panel: #ffffff; --line: rgba(22,48,110,.14); --fg: #0b1633; --mute: #4d5b7c; --accent: #1f66f2; --accent2: #1856d6; color-scheme: light; }
+    .card { box-shadow: 0 10px 30px rgba(16,32,80,.10); }
+    .pc { background: rgba(31,102,242,.10); }
+    .bad { color: #c62f3b; }
+  }
 </style>
 </head>
 <body>

@@ -76,7 +76,13 @@
     "wp.p": "الملفات الكبيرة على اتصالات كتير، والفيديوهات بالجودة اللي تختارها، والتورنت، كله في قائمة واحدة. وإضافة للمتصفح بتبعت تحميلاتك لبرق وبتمنع الإعلانات. وبرق على موبايلك يقدر يتحكم فيه.",
     "wp.btn": "تحميل للويندوز", "wp.zip": "نسخة محمولة", "wp.zip.s": "ملف zip من غير تثبيت",
     "wx.num": "إضافة المتصفح", "wx.h": "تحميلات المتصفح بتروح لبرق",
-    "wx.p": "ضيف إضافة برق لـ Edge أو Firefox. برق بيعرضها عليك وانت بتثبّته، أو نزّلها من المتجر.",
+    "wx.p": "ضيف إضافة برق لـ Edge أو Firefox من المتجر، أو لـ Chrome من فولدر برق نفسه. برق بيعرضها عليك وانت بتثبّته.",
+    "wc.h": "بتستخدم Chrome؟",
+    "wc.p": "برق لسه مش في متجر Chrome، فـ Chrome بياخده من فولدر برق: مرة واحدة في حوالي دقيقة. في برق افتح «مساعدة ← تثبيت إضافة المتصفح ← Google Chrome»، وزراير النافذة دي بتنسخلك كل حاجة.",
+    "wc.1": "في Chrome افتح تاب جديد، واكتب chrome://extensions ودوس Enter.",
+    "wc.2": "شغّل «Developer mode» («وضع مطوّر البرامج») من فوق الصفحة.",
+    "wc.3": "دوس «Load unpacked» («تحميل إضافة تم فك حزمتها») واختار فولدر extension\\chrome-edge اللي جوه فولدر برق (نافذة برق بتنسخهولك).",
+    "wc.4": "خلاص. سيب Developer mode شغال.",
     "wx.s1": "الملفات بتروح لبرق لوحدها", "wx.s1p": "أي تحميل تبدأه من المتصفح بيفتح في برق، باتصالات كتير واستكمال.",
     "wx.s2": "زرار تحميل على الفيديوهات", "wx.s2p": "شغّل الفيديو ودوس «تحميل» اللي فوقه: فيديو وصوت، أو صوت بس، أو جودة تانية.",
     "wx.s3": "كليك يمين على أي لينك", "wx.s3p": "«تحميل ببرق»، أو «تحميل كل الروابط»، أو «تحميل على الهاتف» عشان يروح لبرق على موبايلك.",
@@ -129,7 +135,7 @@
     "wq1": "الويندوز بيقول «Windows protected your PC». برق آمن؟",
     "wa1": "الويندوز بيقول كده على البرامج اللي لسه مش عارفها كويس. دوس «More info» وبعدين «Run anyway». وكل إصدار على GitHub ليه بصمة SHA-256، وبرق بيتأكد منها قبل ما يثبّت أي تحديث.",
     "wq2": "الإضافة اتضافت في Edge بس مش شغالة", "wa2": "Edge بيضيف الإضافات وهي مقفولة. افتح edge://extensions وشغّل برق، أو دوس «تشغيل الإضافة» لما Edge يسألك. وبرق كمان بيفكّرك.",
-    "wq3": "بيشتغل مع كروم؟", "wa3": "الإضافة موجودة دلوقتي في متجر Edge ومتجر Firefox. ومن غيرها، برق بيحمّل أي لينك تحطه فيه.",
+    "wq3": "بيشتغل مع كروم؟", "wa3": "أيوه. الإضافة لسه مش في متجر Chrome، فـ Chrome بياخدها من فولدر برق: في برق «مساعدة ← تثبيت إضافة المتصفح ← Google Chrome»، مرة واحدة في حوالي دقيقة (الخطوات فوق في جزء الإضافة). ومن غيرها، برق بيحمّل أي لينك تحطه فيه.",
     "wq4": "برنامج التثبيت ولا النسخة المحمولة؟", "wa4": "برنامج التثبيت أسهل: قايمة ابدأ، وعرض الإضافة، والتحديث من جوه برق. والنسخة المحمولة بتحتفظ بكل حاجة في فولدرها.",
     "wq5": "برق بيبعت إيه عني؟", "wa5": "مرة في اليوم، ملاحظة مجهولة عشان نعدّ الأجهزة: رقم عشوائي معمول على كمبيوترك، وإصدار برق، وإصدار الويندوز، واللغة. ومن إصدار 1.19.3 كمان: عدد التحميلات اللي خلصت أو فشلت وسببها، وأنواع الملفات، وأسماء المواقع اللي جت منها (زي youtube.com)، والأجزاء اللي استخدمتها من برق. من غير اسم ولا روابط ولا أسماء ملفات.",
     "wq6": "أشيل برق إزاي؟", "wa6": "من إعدادات الويندوز ← التطبيقات، زي أي برنامج. والملفات اللي حمّلتها بتفضل مكانها."
@@ -157,10 +163,13 @@
     nodes.forEach(function (n) { var k = n.getAttribute("data-i"); var t = ar ? AR[k] : EN[k]; if (t) n.textContent = t; });
     document.title = titles[ar ? "ar" : "en"];
     document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
-    try { localStorage.setItem("barq-lang", lang); } catch (e) {}
     videos(ar ? "ar" : "en");
   }
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); }); });
+  // The device's language (Windows / the phone) until the visitor presses a language button; only that choice is kept.
+  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () {
+    var l = b.getAttribute("data-lang"); setLang(l);
+    try { localStorage.setItem("barq-lang", l); } catch (e) {}
+  }); });
   setLang(document.documentElement.lang === "ar" ? "ar" : "en");
 
   // videos play only while on screen

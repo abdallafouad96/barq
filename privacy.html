@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Barq</title>
 <meta name="description" content="Privacy policy of Barq for Android, Barq for Windows, this website and the Barq Integration browser extension. The extension collects nothing; the apps send one anonymous note a day to count users.">
-<meta name="theme-color" content="#050a18">
+<meta name="theme-color" content="#050a18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f7fc" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/v2/site.css?v=3">
+<link rel="stylesheet" href="assets/v2/site.css?v=4">
 <style>
   .policy { max-width: 780px; margin: 0 auto; padding: 48px 0 80px; }
   .policy h1 { font-size: clamp(28px, 4vw, 38px); margin-bottom: 8px; }
@@ -19,7 +20,7 @@
   .policy b { color: var(--fg); }
   .policy ul { padding-inline-start: 1.2em; margin: 8px 0 0; display: grid; gap: 6px; }
   .policy .muted { font-size: 15px; }
-  .policy a { color: #8fb6ff; text-decoration: underline; text-underline-offset: 3px; }
+  .policy a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
   .policy section + section { margin-top: 64px; padding-top: 44px; border-top: 1px solid var(--line); }
   .policy [lang="ar"] { font-family: var(--font-ar); }
   .policy [lang="ar"] h1, .policy [lang="ar"] h2, .policy [lang="ar"] h3 { line-height: 1.5; }
@@ -147,6 +148,17 @@
   <h2>التواصل</h2>
   <p>عبدالله فؤاد: <a href="mailto:abdalla.fouad@outlook.com">abdalla.fouad@outlook.com</a></p>
 </section>
+<script>
+  // Arabic first when the visitor chose Arabic on the site, or the device is in Arabic; both languages stay on the page.
+  (function () {
+    var l = ""; try { l = localStorage.getItem("barq-lang") || ""; } catch (e) {}
+    if (!l) l = (navigator.language || "").slice(0, 2).toLowerCase();
+    if (l !== "ar") return;
+    var m = document.querySelector("main.policy");
+    m.insertBefore(m.querySelector('section[lang="ar"]'), m.firstElementChild);
+    document.documentElement.lang = "ar"; document.documentElement.dir = "rtl";
+  })();
+</script>
 </main>
 
 <footer>
