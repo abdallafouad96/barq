@@ -52,7 +52,7 @@
     "an.eye": "برق للأندرويد · أندرويد 10 أو أحدث", "an.h": "جرّب برق <em>من هنا.</em>",
     "an.p": "ده برق للأندرويد على الصفحة بشكله الحقيقي. شارك الفيديو لبرق زي ما بتعمل على موبايلك، وكمّل فرجتك.",
     "try.h": "جرّب بنفسك:", "try.1": "دوس «مشاركة» تحت الفيديو", "try.2": "اختار Barq", "try.3": "اختار الجودة", "try.4": "دوس «بدء التحميل»",
-    "try.5": "دوس على النافذة العائمة", "try.6": "دوس «افتح برق»", "try.watch": "أو اتفرّج بس",
+    "try.5": "دوس على النافذة العائمة", "try.6": "دوس «افتح برق»", "try.watch": "أو اتفرّج بس", "try.h2": "اتفرّج عليه، أو المس الموبايل وجرّبه بنفسك:", "try.self": "جرّبه بنفسك",
     "try.done": "خلاص: الفيديو بيتحمّل وانت بتكمّل فرجة، وبرق اتفتح على تحميلاتك.",
     "ta.k": "برق بيعمل إيه", "ta.h": "شوفه بيشتغل، خطوة بخطوة",
     "ta.1.h": "شارك من أي تطبيق", "ta.1.p": "بتتفرج على فيديو؟ دوس مشاركة، وبعدين برق. اختار الجودة وكمّل فرجة: نافذة عائمة بتوريك التحميل فوق أي تطبيق.",
@@ -120,7 +120,8 @@
     "wq6": "أشيل برق إزاي؟", "wa6": "من إعدادات الويندوز ← التطبيقات، زي أي برنامج. والملفات اللي حمّلتها بتفضل مكانها."
   };
   // strings only the script shows
-  var EN = { "try.done": "That's it: the video downloads while you keep watching, and Barq is open on your downloads." };
+  var EN = { "try.done": "That's it: the video downloads while you keep watching, and Barq is open on your downloads.",
+    "try.h2": "Watch it work, or tap the phone and try it yourself:", "try.self": "Try it yourself" };
 
   var D = document.documentElement;
   var nodes = document.querySelectorAll("[data-i]");
@@ -366,43 +367,64 @@
     mark();
   })();
 
-  /* ---------- android: the visitor does it ---------- */
+  /* ---------- android: it plays by itself; a tap on the phone hands it to the visitor ---------- */
   var tryBox = $("tryStage");
   if (tryBox) (function () {
-    var ph = L.phone(tryBox, { screen: "vapp" }), lis = document.querySelectorAll("#tryList li"), done = $("tryDone"), hint = null, auto = null, at = 0, follow = null;
+    var ph = L.phone(tryBox, { screen: "vapp" }), lis = document.querySelectorAll("#tryList li"), done = $("tryDone"), head = $("tryHead"),
+      btn = $("tryWatch"), hint = null, auto = null, at = 0, follow = null, vis = false, idle = null, mode = RM ? "self" : "auto";
     // [the action that finishes the step, where the hint points]
     var FLOW = [["share", '[data-act="share"]'], ["tobarq", ".a-share .barq"], ["q", ".a-qs"], ["startvid", ".a-sheet.vid .a-btn.pri"],
       ["ovcap", function () { return ph.ovM === "bub" ? ".ov-bub" : ".ov-cap"; }], ["ovopen", '.ov-list [data-act="ovopen"]']];
     function target() { var s = FLOW[at] && FLOW[at][1]; return s ? ph.q(typeof s === "function" ? s() : s) : null; }
     function place() {
-      var el = target(); if (!el || auto) { if (hint) hint.style.opacity = "0"; return; }
+      var el = target(); if (!el || mode !== "self") { if (hint) hint.style.opacity = "0"; return; }
       var k = parseFloat(getComputedStyle(ph.el).getPropertyValue("--k")) || 1, ra = ph.el.getBoundingClientRect(), rb = el.getBoundingClientRect();
       if (!rb.width) { hint.style.opacity = "0"; return; }
       hint.style.opacity = "1";
       hint.style.left = (rb.left - ra.left) / k - 3 + "px"; hint.style.top = (rb.top - ra.top) / k - 3 + "px"; hint.style.width = rb.width / k + 6 + "px"; hint.style.height = rb.height / k + 6 + "px";
     }
+    function say(el, k) { if (el && el.getAttribute("data-i") !== k) { el.setAttribute("data-i", k); el.innerHTML = tx(k); } }
     function mark() {
-      lis.forEach(function (li, i) { li.classList.toggle("ok", i < at); li.classList.toggle("now", i === at && !auto); });
+      lis.forEach(function (li, i) { li.classList.toggle("ok", i < at); li.classList.toggle("now", i === at); });
       done.textContent = at >= FLOW.length ? tx("try.done") : "";
       if (!hint) { hint = document.createElement("div"); hint.className = "m-hint"; hint.style.opacity = "0"; ph.el.appendChild(hint); }
       clearInterval(follow);
-      if (at < FLOW.length && !auto) follow = setInterval(place, 300); else hint.style.opacity = "0";
+      if (at < FLOW.length && mode === "self") follow = setInterval(place, 300); else hint.style.opacity = "0";
+      say(head, mode === "auto" ? "try.h2" : "try.h");
+      say(btn.querySelector("span"), mode === "auto" ? "try.self" : "try.watch");
+      btn.querySelector("use").setAttribute("href", mode === "auto" ? "#i-hand" : "#i-play");
     }
+    function stopAuto() { if (auto) auto.dead = true; auto = null; if (ph.touch) ph.touch.classList.remove("on"); ph.fast = false; }
+    // the demo on a loop while it is on screen (once, without the loop, when the device asks for less motion)
+    function runAuto() {
+      stopAuto(); clearTimeout(idle); mode = "auto";
+      var my = auto = { dead: false };
+      (async function () {
+        try {
+          do { at = 0; mark(); await S.share(ph, my); at = FLOW.length; mark(); await wait(my, 3500); } while (!RM && !my.dead);
+          if (auto === my) { auto = null; mode = "self"; mark(); }
+        } catch (e) { if (e !== STOP) console.error(e); }
+      })();
+    }
+    function toSelf() {
+      stopAuto(); mode = "self"; ph.reset({ screen: "vapp" }); at = 0; mark();
+      // a tap that started nothing (a scroll over the phone, say) gives the demo back after a while
+      clearTimeout(idle); idle = setTimeout(function () { if (mode === "self" && at === 0 && vis && !RM) runAuto(); }, 20000);
+    }
+    ph.onUser = function () {};
+    // while it plays, the visitor's first tap only takes over (the screen goes back to the video, the hint shows the way)
+    ph.el.addEventListener("click", function (e) { if (e.isTrusted && mode === "auto") { e.stopImmediatePropagation(); e.preventDefault(); toSelf(); } }, true);
+    // every tap, the visitor's or the demo's, moves the list on
     ph.el.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-act]"); if (!b || auto) return;
+      var b = e.target.closest("[data-act]"); if (!b) return;
       var act = b.getAttribute("data-act");
       if ((act === "scrim" || act === "later") && at > 0 && at < 4) { at = 0; mark(); return; }
       if (act === "startvid" && at === 2) { at = 4; mark(); return; }   // the first quality was already picked
       if (act === "ovhd" && at === 5) { at = 4; mark(); return; }        // the list closed again
       if (at < FLOW.length && act === FLOW[at][0]) { at++; mark(); }
     });
-    ph.onUser = function () { if (auto) { auto.dead = true; auto = null; ph.reset({ screen: "vapp" }); at = 0; mark(); } };
-    $("tryWatch").addEventListener("click", function () {
-      if (auto) return;
-      ph.reset({ screen: "vapp" }); at = 0;
-      var my = auto = { dead: false }; mark();
-      S.share(ph, my).then(function () { if (auto === my) { auto = null; at = FLOW.length; mark(); } }, function () {});
-    });
+    btn.addEventListener("click", function () { if (mode === "auto" && auto) toSelf(); else runAuto(); });
+    onScreen(tryBox, function (v) { vis = v; if (v && mode === "auto" && !auto && !RM) runAuto(); if (!v && auto && !RM) stopAuto(); });
     document.addEventListener("barq-lang", function () { if (at >= FLOW.length) done.textContent = tx("try.done"); });
     mark();
   })();
