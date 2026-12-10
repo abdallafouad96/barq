@@ -396,7 +396,7 @@
     this.view = "list"; this.cat = "all"; this.q_ = 0; this.tor = [true, true, true]; this.seq = false;
     this.pcItems = clone(PC_ITEMS).map(function (x) { x.copy = -1; return x; });
     this.typed = "";
-    this.set = { wifi: false, sched: false, amoled: false, conc: 3, conns: 8, theme: "", acc: 0 };
+    this.set = { wifi: false, sched: false, amoled: false, conc: 3, conns: 16, theme: "", acc: 0 };
     this.hideOverlays();
     this.ovShow(false);
     this.q(".a-notif").classList.remove("on");
